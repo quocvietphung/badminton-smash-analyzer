@@ -12,6 +12,7 @@ import {
   indexBoxesByFrame,
   intervalAround,
   markerEvents,
+  adjacentEvent,
   transportKeyAction,
   validateIdentityDraft,
   type IdentityEvent,
@@ -138,4 +139,20 @@ test("transportKeyAction handles play, jump keys and ignores browser chords and 
   assert.equal(transportKeyAction("ArrowLeft", { ctrl: true }), null);
   assert.equal(transportKeyAction("ArrowRight", { meta: true }), null);
   assert.equal(transportKeyAction("a"), null);
+});
+
+test("transportKeyAction maps [ and ] to event jumps and ignores chords", () => {
+  assert.deepEqual(transportKeyAction("["), { kind: "event", direction: -1 });
+  assert.deepEqual(transportKeyAction("]"), { kind: "event", direction: 1 });
+  assert.equal(transportKeyAction("]", { ctrl: true }), null);
+});
+
+test("adjacentEvent finds the nearest event strictly before or after, regardless of order", () => {
+  const events = [{ frame: 90 }, { frame: 10 }, { frame: 50 }];
+  assert.deepEqual(adjacentEvent(events, 50, 1), { frame: 90 });
+  assert.deepEqual(adjacentEvent(events, 50, -1), { frame: 10 });
+  assert.deepEqual(adjacentEvent(events, 0, 1), { frame: 10 });
+  assert.equal(adjacentEvent(events, 90, 1), null);
+  assert.equal(adjacentEvent(events, 10, -1), null);
+  assert.equal(adjacentEvent([], 5, 1), null);
 });

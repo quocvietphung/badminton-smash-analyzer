@@ -1,10 +1,11 @@
 "use client";
 
-import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { artifactUrl, formatSeconds, sourceVideoUrl } from "@/lib/local-ai/client";
 import { EVIDENCE_COPY } from "@/lib/local-ai/copy";
 import {
+  adjacentEvent,
   courtOutline,
   formatFrameTime,
   frameAtTime,
@@ -203,6 +204,7 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
     event.preventDefault();
     if (action.kind === "step") stepFrames(action.delta);
     else if (action.kind === "toggle") togglePlay();
+    else if (action.kind === "event") jumpToAdjacentEvent(action.direction);
     else {
       pauseBoth();
       seekToFrame(action.to === "start" ? 0 : totalFrames - 1);
@@ -248,11 +250,18 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
     seekToFrame(event.frame);
   }
 
+  function jumpToAdjacentEvent(direction: -1 | 1) {
+    const target = adjacentEvent(markers, currentFrame, direction);
+    if (target) seekToEvent(target);
+  }
+
   const events = useMemo(
     () => [...(bundle?.events?.events ?? [])].sort((a, b) => a.frame - b.frame),
     [bundle],
   );
   const markers = markerEvents(events);
+  const previousEvent = adjacentEvent(markers, currentFrame, -1);
+  const nextEvent = adjacentEvent(markers, currentFrame, 1);
   const selectedBox = boxesNow.find((box) => box.trackId === selectedTrackId) ?? null;
   const calibrated = bundle?.court?.status === "calibrated";
   const trackCount = bundle?.tracks?.tracks.length ?? null;
@@ -321,6 +330,26 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
         </button>
         <button type="button" className={styles.iconButton} onClick={() => stepFrames(1)} aria-label="+1 frame">
           <SkipForward size={16} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className={styles.iconButton}
+          onClick={() => jumpToAdjacentEvent(-1)}
+          disabled={!previousEvent}
+          aria-label={copy.previousEvent}
+          title={previousEvent ? `${copy.previousEvent}: ${formatFrameTime(previousEvent.frame, fps)}` : copy.noEventThisWay}
+        >
+          <ChevronLeft size={16} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className={styles.iconButton}
+          onClick={() => jumpToAdjacentEvent(1)}
+          disabled={!nextEvent}
+          aria-label={copy.nextEvent}
+          title={nextEvent ? `${copy.nextEvent}: ${formatFrameTime(nextEvent.frame, fps)}` : copy.noEventThisWay}
+        >
+          <ChevronRight size={16} aria-hidden />
         </button>
         <span className={styles.readout}>{formatFrameTime(currentFrame, fps)}</span>
         <span className={styles.muted}>{copy.syncNote}</span>

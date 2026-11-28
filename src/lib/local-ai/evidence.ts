@@ -156,7 +156,11 @@ export function timeAtFrame(frame: number, fps: number): number {
   return fps > 0 ? frame / fps : 0;
 }
 
-export type TransportKey = { kind: "step"; delta: number } | { kind: "toggle" } | { kind: "jump"; to: "start" | "end" };
+export type TransportKey =
+  | { kind: "step"; delta: number }
+  | { kind: "toggle" }
+  | { kind: "jump"; to: "start" | "end" }
+  | { kind: "event"; direction: -1 | 1 };
 
 /**
  * Maps a keyboard key to a transport action: arrows step one frame, Shift+arrow five frames,
@@ -170,7 +174,23 @@ export function transportKeyAction(key: string, modifiers: { shift?: boolean; ct
   if (key === " " || key === "Spacebar") return modifiers.shift ? null : { kind: "toggle" };
   if (key === "Home") return { kind: "jump", to: "start" };
   if (key === "End") return { kind: "jump", to: "end" };
+  if (key === "[") return { kind: "event", direction: -1 };
+  if (key === "]") return { kind: "event", direction: 1 };
   return null;
+}
+
+/**
+ * The nearest event strictly before (-1) or after (+1) the current frame, or null at the ends.
+ * Events may arrive unsorted; the result never depends on their order.
+ */
+export function adjacentEvent<T extends { frame: number }>(events: T[], currentFrame: number, direction: -1 | 1): T | null {
+  let best: T | null = null;
+  for (const event of events) {
+    if (direction > 0 ? event.frame > currentFrame : event.frame < currentFrame) {
+      if (best === null || (direction > 0 ? event.frame < best.frame : event.frame > best.frame)) best = event;
+    }
+  }
+  return best;
 }
 
 /** "3.47 s · frame 104" for the readout under the videos. */

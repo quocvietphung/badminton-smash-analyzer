@@ -9,6 +9,9 @@ export type EvidenceCopy = {
   annotatedVideo: string;
   syncNote: string;
   keyboardHint: string;
+  previousEvent: string;
+  nextEvent: string;
+  noEventThisWay: string;
   overlayToggle: string;
   courtOutline: string;
   shuttleTrail: string;
@@ -132,7 +135,10 @@ const EN: EvidenceCopy = {
   originalVideo: "Original",
   annotatedVideo: "Annotated",
   syncNote: "Both videos stay in sync while you seek.",
-  keyboardHint: "Keys (focus this bar): ← → one frame, Shift + ← → five frames, Space play/pause, Home/End first/last frame.",
+  keyboardHint: "Keys (focus this bar): ← → one frame, Shift + ← → five frames, Space play/pause, Home/End first/last frame, [ ] previous/next event marker.",
+  previousEvent: "Previous event marker",
+  nextEvent: "Next event marker",
+  noEventThisWay: "No further event marker in this direction",
   overlayToggle: "Show overlay on the original",
   courtOutline: "Court outline",
   shuttleTrail: "Shuttle trail",
@@ -283,7 +289,10 @@ const VI: EvidenceCopy = {
   originalVideo: "Gốc",
   annotatedVideo: "Đã chú thích",
   syncNote: "Hai video luôn đồng bộ khi bạn tua.",
-  keyboardHint: "Phím (chọn thanh này): ← → một khung hình, Shift + ← → năm khung hình, Space phát/tạm dừng, Home/End khung đầu/cuối.",
+  keyboardHint: "Phím (chọn thanh này): ← → một khung hình, Shift + ← → năm khung hình, Space phát/tạm dừng, Home/End khung đầu/cuối, [ ] mốc sự kiện trước/sau.",
+  previousEvent: "Mốc sự kiện trước",
+  nextEvent: "Mốc sự kiện sau",
+  noEventThisWay: "Không còn mốc sự kiện theo hướng này",
   overlayToggle: "Hiện lớp phủ trên video gốc",
   courtOutline: "Đường biên sân",
   shuttleTrail: "Quỹ đạo cầu",
@@ -434,7 +443,10 @@ const DE: EvidenceCopy = {
   originalVideo: "Original",
   annotatedVideo: "Annotiert",
   syncNote: "Beide Videos bleiben beim Spulen synchron.",
-  keyboardHint: "Tasten (Leiste fokussieren): ← → ein Bild, Umschalt + ← → fünf Bilder, Leertaste Wiedergabe/Pause, Pos1/Ende erstes/letztes Bild.",
+  keyboardHint: "Tasten (Leiste fokussieren): ← → ein Bild, Umschalt + ← → fünf Bilder, Leertaste Wiedergabe/Pause, Pos1/Ende erstes/letztes Bild, [ ] voriger/nächster Ereignismarker.",
+  previousEvent: "Voriger Ereignismarker",
+  nextEvent: "Nächster Ereignismarker",
+  noEventThisWay: "Kein weiterer Ereignismarker in dieser Richtung",
   overlayToggle: "Überlagerung auf dem Original anzeigen",
   courtOutline: "Feldlinien",
   shuttleTrail: "Federbahn",

@@ -12,6 +12,7 @@ export type EvidenceCopy = {
   previousEvent: string;
   nextEvent: string;
   noEventThisWay: string;
+  currentEventRow: string;
   overlayToggle: string;
   courtOutline: string;
   shuttleTrail: string;
@@ -139,6 +140,7 @@ const EN: EvidenceCopy = {
   previousEvent: "Previous event marker",
   nextEvent: "Next event marker",
   noEventThisWay: "No further event marker in this direction",
+  currentEventRow: "Latest event at or before the playhead",
   overlayToggle: "Show overlay on the original",
   courtOutline: "Court outline",
   shuttleTrail: "Shuttle trail",
@@ -293,6 +295,7 @@ const VI: EvidenceCopy = {
   previousEvent: "Mốc sự kiện trước",
   nextEvent: "Mốc sự kiện sau",
   noEventThisWay: "Không còn mốc sự kiện theo hướng này",
+  currentEventRow: "Sự kiện gần nhất tại hoặc trước vị trí phát",
   overlayToggle: "Hiện lớp phủ trên video gốc",
   courtOutline: "Đường biên sân",
   shuttleTrail: "Quỹ đạo cầu",
@@ -447,6 +450,7 @@ const DE: EvidenceCopy = {
   previousEvent: "Voriger Ereignismarker",
   nextEvent: "Nächster Ereignismarker",
   noEventThisWay: "Kein weiterer Ereignismarker in dieser Richtung",
+  currentEventRow: "Letztes Ereignis an oder vor der Abspielposition",
   overlayToggle: "Überlagerung auf dem Original anzeigen",
   courtOutline: "Feldlinien",
   shuttleTrail: "Federbahn",

@@ -65,3 +65,9 @@ Read from the repositories or papers listed. Code was read to understand the met
 | `alvinjiang1/tennis-annotation-tool` | MIT (README licence section; LICENSE file contents not opened) | README only. Seek bar plus frame back/forward buttons and keyboard shortcuts. No event list or jump-to-annotation described. | Confirms frame buttons beside a seek bar. No code copied. |
 | `iroblesrazzaq/RallyClip` | AGPL-3.0 | README only. Reviews detected points and saves boundary edits. | Not used. AGPL. No code or text copied. |
 | `hobtech-0310/bad-match-annotator` (second look) | No LICENSE file found | Its shot list lets the user jump to an entry. | Idea only: previous/next event buttons and the `[` / `]` keys in the evidence viewer (`adjacentEvent`, own code). Jumps go to identity events only; nothing is inferred about shots. |
+
+## Reviewed for studio UI (29 Nov 2026, nightly)
+
+| Source | Licence (checked) | What was read | Decision |
+|---|---|---|---|
+| `hobtech-0310/bad-match-annotator` (third look) | No LICENSE file found | README: a recorded-shot list table that jumps to an entry and loops. It does not mention highlighting the current entry. | Idea only: keep the event list tied to the playhead. SmashLab marks the latest identity event at or before the current frame (`activeEventIndex`, own code, the highlight is our own addition) and shows the frame index beside each time. Nothing copied. |

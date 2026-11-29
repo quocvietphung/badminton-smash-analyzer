@@ -225,6 +225,15 @@
   vertical-align: middle;
 }
 
+.activeRow td {
+  background: var(--sl-surface-soft);
+}
+
+.activeRow td:first-child {
+  box-shadow: inset 3px 0 0 var(--sl-accent);
+  font-weight: 600;
+}
+
 .correction {
   display: grid;
   gap: 10px;

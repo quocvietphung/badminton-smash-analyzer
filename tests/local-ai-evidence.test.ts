@@ -12,6 +12,7 @@ import {
   indexBoxesByFrame,
   intervalAround,
   markerEvents,
+  activeEventIndex,
   adjacentEvent,
   transportKeyAction,
   validateIdentityDraft,
@@ -155,4 +156,13 @@ test("adjacentEvent finds the nearest event strictly before or after, regardless
   assert.equal(adjacentEvent(events, 90, 1), null);
   assert.equal(adjacentEvent(events, 10, -1), null);
   assert.equal(adjacentEvent([], 5, 1), null);
+});
+
+test("activeEventIndex returns the latest event at or before the frame, or -1 before the first", () => {
+  const events = [{ frame: 10 }, { frame: 40 }, { frame: 90 }];
+  assert.equal(activeEventIndex(events, 5), -1);
+  assert.equal(activeEventIndex(events, 10), 0);
+  assert.equal(activeEventIndex(events, 89), 1);
+  assert.equal(activeEventIndex(events, 500), 2);
+  assert.equal(activeEventIndex([], 3), -1);
 });

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboa
 import { artifactUrl, formatSeconds, sourceVideoUrl } from "@/lib/local-ai/client";
 import { EVIDENCE_COPY } from "@/lib/local-ai/copy";
 import {
+  activeEventIndex,
   adjacentEvent,
   courtOutline,
   formatFrameTime,
@@ -260,6 +261,7 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
     [bundle],
   );
   const markers = markerEvents(events);
+  const activeRow = activeEventIndex(events, currentFrame);
   const previousEvent = adjacentEvent(markers, currentFrame, -1);
   const nextEvent = adjacentEvent(markers, currentFrame, 1);
   const selectedBox = boxesNow.find((box) => box.trackId === selectedTrackId) ?? null;
@@ -447,8 +449,15 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
           <table className={styles.table}>
             <tbody>
               {events.map((event, index) => (
-                <tr key={`event-${index}-${event.frame}`}>
-                  <td>{formatSeconds(event.time_s)}</td>
+                <tr
+                  key={`event-${index}-${event.frame}`}
+                  className={index === activeRow ? styles.activeRow : undefined}
+                  aria-current={index === activeRow ? "true" : undefined}
+                  title={index === activeRow ? copy.currentEventRow : undefined}
+                >
+                  <td>
+                    {formatSeconds(event.time_s)} · {event.frame}
+                  </td>
                   <td>{copy.kindLabels[event.kind] ?? event.kind}</td>
                   <td style={{ color: identityColour(event.identity) }}>{event.identity}</td>
                   <td>{event.track_id ?? "–"}</td>

@@ -193,6 +193,26 @@ export function adjacentEvent<T extends { frame: number }>(events: T[], currentF
   return best;
 }
 
+/**
+ * Index of the latest event at or before the current frame in a list sorted by frame,
+ * or -1 when playback is before the first event. Used to mark the current row of the event table.
+ */
+export function activeEventIndex(sortedEvents: Array<{ frame: number }>, currentFrame: number): number {
+  let low = 0;
+  let high = sortedEvents.length - 1;
+  let found = -1;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    if (sortedEvents[mid].frame <= currentFrame) {
+      found = mid;
+      low = mid + 1;
+    } else {
+      high = mid - 1;
+    }
+  }
+  return found;
+}
+
 /** "3.47 s · frame 104" for the readout under the videos. */
 export function formatFrameTime(frame: number, fps: number): string {
   return `${timeAtFrame(frame, fps).toFixed(2)} s · frame ${frame}`;

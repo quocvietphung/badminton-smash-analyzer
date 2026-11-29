@@ -14,6 +14,7 @@ import {
   markerEvents,
   activeEventIndex,
   adjacentEvent,
+  rulerTicks,
   transportKeyAction,
   validateIdentityDraft,
   type IdentityEvent,
@@ -165,4 +166,31 @@ test("activeEventIndex returns the latest event at or before the frame, or -1 be
   assert.equal(activeEventIndex(events, 89), 1);
   assert.equal(activeEventIndex(events, 500), 2);
   assert.equal(activeEventIndex([], 3), -1);
+});
+
+test("rulerTicks starts at frame 0 and puts every tick on a whole frame", () => {
+  const ticks = rulerTicks(301, 30);
+  assert.equal(ticks[0].frame, 0);
+  assert.equal(ticks[0].label, "0 s");
+  assert.ok(ticks.length >= 2 && ticks.length <= 9);
+  for (const tick of ticks) {
+    assert.ok(Number.isInteger(tick.frame));
+    assert.ok(tick.fraction >= 0 && tick.fraction < 1);
+  }
+  assert.ok(ticks.every((tick, index) => index === 0 || tick.frame > ticks[index - 1].frame));
+});
+
+test("rulerTicks widens the step for long clips and uses decimals for short ones", () => {
+  const short = rulerTicks(31, 30);
+  assert.match(short[1].label, /^0\.\d s$/);
+  const long = rulerTicks(30 * 3600 + 1, 30);
+  assert.ok(long.length <= 9);
+  assert.equal(long[1].timeS, 600);
+});
+
+test("rulerTicks returns nothing for unusable input", () => {
+  assert.deepEqual(rulerTicks(1, 30), []);
+  assert.deepEqual(rulerTicks(100, 0), []);
+  assert.deepEqual(rulerTicks(Number.NaN, 30), []);
+  assert.deepEqual(rulerTicks(100, 30, 1), []);
 });

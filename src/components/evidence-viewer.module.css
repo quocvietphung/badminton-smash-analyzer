@@ -133,6 +133,24 @@
   gap: 4px;
 }
 
+.ruler {
+  position: relative;
+  height: 16px;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--sl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rulerTick {
+  position: absolute;
+  top: 0;
+  padding-left: 4px;
+  border-left: 1px solid var(--sl-border);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
 .timeline {
   position: relative;
   height: 62px;

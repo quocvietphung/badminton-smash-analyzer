@@ -71,3 +71,10 @@ Read from the repositories or papers listed. Code was read to understand the met
 | Source | Licence (checked) | What was read | Decision |
 |---|---|---|---|
 | `hobtech-0310/bad-match-annotator` (third look) | No LICENSE file found | README: a recorded-shot list table that jumps to an entry and loops. It does not mention highlighting the current entry. | Idea only: keep the event list tied to the playhead. SmashLab marks the latest identity event at or before the current frame (`activeEventIndex`, own code, the highlight is our own addition) and shows the frame index beside each time. Nothing copied. |
+
+## Reviewed for studio UI (29 Nov 2026, nightly, second change)
+
+| Source | Licence (checked) | What was read | Decision |
+|---|---|---|---|
+| `katspaugh/wavesurfer.js` (Timeline plugin) | BSD-3-Clause (LICENSE file) | `src/plugins/timeline.ts`: tick spacing is chosen from pixels per second, so labels get sparser as the view gets longer. | Idea only: a time ruler above the evidence timeline with an adaptive "round" step (`rulerTicks`, own code and own step table). Each tick sits on a whole frame index and shows the frame on hover. Nothing copied. |
+| `ticahere/VIRD-demo` | No LICENSE file found | README: rally menu and synchronized video panel (Unity VR prototype). | Not used. No licence; no code or text copied. |

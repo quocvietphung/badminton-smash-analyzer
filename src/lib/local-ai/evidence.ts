@@ -213,6 +213,29 @@ export function activeEventIndex(sortedEvents: Array<{ frame: number }>, current
   return found;
 }
 
+export type RulerTick = { fraction: number; frame: number; timeS: number; label: string };
+
+const RULER_STEPS_S = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1800, 3600];
+
+/**
+ * Time-ruler ticks for the timeline. The step is the smallest "round" interval (0.1 s ... 1 h) that keeps
+ * at most `maxLabels` ticks across the analysed frames, so labels never crowd when the clip is long.
+ * Every tick sits on a whole frame index, so it can be traced to a frame. Returns [] for unusable input.
+ */
+export function rulerTicks(totalFrames: number, fps: number, maxLabels = 8): RulerTick[] {
+  if (!Number.isFinite(totalFrames) || !Number.isFinite(fps) || totalFrames < 2 || fps <= 0 || maxLabels < 2) return [];
+  const durationS = (totalFrames - 1) / fps;
+  const step = RULER_STEPS_S.find((candidate) => durationS / candidate <= maxLabels) ?? RULER_STEPS_S[RULER_STEPS_S.length - 1];
+  const decimals = step < 1 ? 1 : 0;
+  const ticks: RulerTick[] = [];
+  for (let index = 0; index * step <= durationS + 1e-9; index += 1) {
+    const frame = Math.round(index * step * fps);
+    if (frame > totalFrames - 1) break;
+    ticks.push({ fraction: frame / totalFrames, frame, timeS: frame / fps, label: `${(frame / fps).toFixed(decimals)} s` });
+  }
+  return ticks;
+}
+
 /** "3.47 s · frame 104" for the readout under the videos. */
 export function formatFrameTime(frame: number, fps: number): string {
   return `${timeAtFrame(frame, fps).toFixed(2)} s · frame ${frame}`;

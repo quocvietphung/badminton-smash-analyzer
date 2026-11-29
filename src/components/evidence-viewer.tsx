@@ -16,6 +16,7 @@ import {
   identitySpans,
   indexBoxesByFrame,
   markerEvents,
+  rulerTicks,
   statusColour,
   timeAtFrame,
   transportKeyAction,
@@ -261,6 +262,7 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
     [bundle],
   );
   const markers = markerEvents(events);
+  const ruler = useMemo(() => rulerTicks(totalFrames, fps), [totalFrames, fps]);
   const activeRow = activeEventIndex(events, currentFrame);
   const previousEvent = adjacentEvent(markers, currentFrame, -1);
   const nextEvent = adjacentEvent(markers, currentFrame, 1);
@@ -376,6 +378,18 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
 
       <h4 className={styles.subTitle}>{copy.timelineTitle}</h4>
       <div className={styles.timelineWrap}>
+        <div className={styles.ruler} role="img" aria-label={copy.timeRulerLabel}>
+          {ruler.map((tick) => (
+            <span
+              key={`tick-${tick.frame}`}
+              className={styles.rulerTick}
+              style={{ left: `${tick.fraction * 100}%` }}
+              title={`${tick.label} · frame ${tick.frame}`}
+            >
+              {tick.label}
+            </span>
+          ))}
+        </div>
         <div ref={timelineRef} className={styles.timeline} onClick={onTimelineClick} role="presentation">
           {identityKeys.map((key, laneIndex) => {
             const spans = identitySpans(bundle?.events?.segments[key] ?? [], totalFrames);

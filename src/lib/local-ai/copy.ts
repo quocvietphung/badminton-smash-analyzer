@@ -20,6 +20,7 @@ export type EvidenceCopy = {
   positionLabel: string;
   timelineTitle: string;
   timelineHint: string;
+  timeRulerLabel: string;
   lanesTitle: string;
   eventsTitle: string;
   eventsEmpty: string;
@@ -148,6 +149,7 @@ const EN: EvidenceCopy = {
   positionLabel: "Position",
   timelineTitle: "Timeline",
   timelineHint: "Click the timeline to seek. Markers show identity events.",
+  timeRulerLabel: "Time ruler of the analysed frames (seconds, frame index on hover)",
   lanesTitle: "Identity status over time",
   eventsTitle: "Identity events",
   eventsEmpty: "No identity events were logged for this analysis.",
@@ -303,6 +305,7 @@ const VI: EvidenceCopy = {
   positionLabel: "Vị trí",
   timelineTitle: "Dòng thời gian",
   timelineHint: "Bấm lên dòng thời gian để tua. Các vạch đánh dấu sự kiện định danh.",
+  timeRulerLabel: "Thước thời gian của các khung hình đã phân tích (giây, chỉ số khung hình khi rê chuột)",
   lanesTitle: "Trạng thái định danh theo thời gian",
   eventsTitle: "Sự kiện định danh",
   eventsEmpty: "Không có sự kiện định danh nào được ghi cho lần phân tích này.",
@@ -458,6 +461,7 @@ const DE: EvidenceCopy = {
   positionLabel: "Position",
   timelineTitle: "Zeitleiste",
   timelineHint: "Auf die Zeitleiste klicken, um zu springen. Markierungen zeigen Identitätsereignisse.",
+  timeRulerLabel: "Zeitlineal der analysierten Frames (Sekunden, Frame-Index beim Darüberfahren)",
   lanesTitle: "Identitätsstatus über die Zeit",
   eventsTitle: "Identitätsereignisse",
   eventsEmpty: "Für diese Analyse wurden keine Identitätsereignisse protokolliert.",

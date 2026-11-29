@@ -78,3 +78,10 @@ Read from the repositories or papers listed. Code was read to understand the met
 |---|---|---|---|
 | `katspaugh/wavesurfer.js` (Timeline plugin) | BSD-3-Clause (LICENSE file) | `src/plugins/timeline.ts`: tick spacing is chosen from pixels per second, so labels get sparser as the view gets longer. | Idea only: a time ruler above the evidence timeline with an adaptive "round" step (`rulerTicks`, own code and own step table). Each tick sits on a whole frame index and shows the frame on hover. Nothing copied. |
 | `ticahere/VIRD-demo` | No LICENSE file found | README: rally menu and synchronized video panel (Unity VR prototype). | Not used. No licence; no code or text copied. |
+
+## Reviewed for studio UI (29 Nov 2026, nightly, third change)
+
+| Source | Licence (checked) | What was read | Decision |
+|---|---|---|---|
+| `muxinc/media-chrome` | MIT (repository page; LICENSE file not opened) | README only: a media time range control with a time display. The hover behaviour was not described on the page and was not verified. | Idea only: a position readout that follows the pointer over the seek bar. SmashLab shows "seconds · frame index" for the frame under the pointer on the evidence timeline (`frameAtFraction`, own code; click-to-seek uses the same function, so the shown frame is the frame reached). Nothing copied. |
+| `arthur900530/automated-hit-frame-detection-for-badminton-match-analysis` | MIT (repository page) | README only. Command-line pipeline, no UI, no tests visible. | Not used. Hit-frame detection needs trained weights; no code or text copied. |

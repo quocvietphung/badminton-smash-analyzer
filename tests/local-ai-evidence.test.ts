@@ -5,6 +5,7 @@ import {
   courtOutline,
   countCorrectionsByType,
   formatFrameTime,
+  frameAtFraction,
   frameAtTime,
   hitTestBox,
   identityCoverage,
@@ -193,4 +194,19 @@ test("rulerTicks returns nothing for unusable input", () => {
   assert.deepEqual(rulerTicks(100, 0), []);
   assert.deepEqual(rulerTicks(Number.NaN, 30), []);
   assert.deepEqual(rulerTicks(100, 30, 1), []);
+});
+
+test("frameAtFraction maps a bar position to a whole frame index and clamps", () => {
+  assert.equal(frameAtFraction(0, 301), 0);
+  assert.equal(frameAtFraction(1, 301), 300);
+  assert.equal(frameAtFraction(0.5, 301), 150);
+  assert.equal(frameAtFraction(-0.2, 301), 0);
+  assert.equal(frameAtFraction(1.7, 301), 300);
+  assert.equal(frameAtFraction(0.3333, 100), 33);
+});
+
+test("frameAtFraction returns null for unusable input", () => {
+  assert.equal(frameAtFraction(Number.NaN, 100), null);
+  assert.equal(frameAtFraction(0.5, 0), null);
+  assert.equal(frameAtFraction(0.5, Number.POSITIVE_INFINITY), null);
 });

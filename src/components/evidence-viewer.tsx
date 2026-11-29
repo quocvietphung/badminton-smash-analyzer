@@ -9,6 +9,7 @@ import {
   adjacentEvent,
   courtOutline,
   formatFrameTime,
+  frameAtFraction,
   frameAtTime,
   hitTestBox,
   identityColour,
@@ -67,6 +68,7 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
   const [showOverlay, setShowOverlay] = useState(true);
   const [showOutline, setShowOutline] = useState(true);
   const [showTrail, setShowTrail] = useState(true);
+  const [hover, setHover] = useState<{ frame: number; fraction: number } | null>(null);
   const [selectedTrackId, setSelectedTrackId] = useState<number | null>(null);
   const [calibrating, setCalibrating] = useState(false);
   const [pendingCorners, setPendingCorners] = useState<Array<[number, number]>>([]);
@@ -223,13 +225,25 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
     }
   }
 
-  function onTimelineClick(event: ReactMouseEvent<HTMLDivElement>) {
+  function timelinePosition(clientX: number): { frame: number; fraction: number } | null {
     const bar = timelineRef.current;
-    if (!bar) return;
+    if (!bar) return null;
     const rect = bar.getBoundingClientRect();
-    const fraction = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    if (rect.width <= 0) return null;
+    const fraction = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const frame = frameAtFraction(fraction, totalFrames);
+    return frame === null ? null : { frame, fraction };
+  }
+
+  function onTimelineClick(event: ReactMouseEvent<HTMLDivElement>) {
+    const position = timelinePosition(event.clientX);
+    if (!position) return;
     pauseBoth();
-    seekToFrame(Math.round(fraction * (totalFrames - 1)));
+    seekToFrame(position.frame);
+  }
+
+  function onTimelineMove(event: ReactMouseEvent<HTMLDivElement>) {
+    setHover(timelinePosition(event.clientX));
   }
 
   function onCanvasClick(event: ReactMouseEvent<HTMLCanvasElement>) {
@@ -390,7 +404,14 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
             </span>
           ))}
         </div>
-        <div ref={timelineRef} className={styles.timeline} onClick={onTimelineClick} role="presentation">
+        <div
+          ref={timelineRef}
+          className={styles.timeline}
+          onClick={onTimelineClick}
+          onMouseMove={onTimelineMove}
+          onMouseLeave={() => setHover(null)}
+          role="presentation"
+        >
           {identityKeys.map((key, laneIndex) => {
             const spans = identitySpans(bundle?.events?.segments[key] ?? [], totalFrames);
             return (
@@ -425,6 +446,17 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
             />
           ))}
           <span className={styles.playhead} style={{ left: `${(currentFrame / totalFrames) * 100}%` }} />
+          {hover ? (
+            <>
+              <span className={styles.hoverLine} style={{ left: `${hover.fraction * 100}%` }} />
+              <span
+                className={styles.hoverChip}
+                style={{ left: `${Math.min(88, Math.max(12, hover.fraction * 100))}%` }}
+              >
+                {formatFrameTime(hover.frame, fps)}
+              </span>
+            </>
+          ) : null}
         </div>
         <div className={styles.laneLabels}>
           {identityKeys.map((key) => (

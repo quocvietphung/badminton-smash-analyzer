@@ -236,6 +236,17 @@ export function rulerTicks(totalFrames: number, fps: number, maxLabels = 8): Rul
   return ticks;
 }
 
+/**
+ * Frame under a horizontal position on the timeline (fraction 0..1 of the bar width).
+ * The hover preview and the click-to-seek both use it, so the frame shown is the frame reached.
+ * Returns null for unusable input.
+ */
+export function frameAtFraction(fraction: number, totalFrames: number): number | null {
+  if (!Number.isFinite(fraction) || !Number.isFinite(totalFrames) || totalFrames < 1) return null;
+  const clamped = Math.min(1, Math.max(0, fraction));
+  return Math.round(clamped * (totalFrames - 1));
+}
+
 /** "3.47 s · frame 104" for the readout under the videos. */
 export function formatFrameTime(frame: number, fps: number): string {
   return `${timeAtFrame(frame, fps).toFixed(2)} s · frame ${frame}`;

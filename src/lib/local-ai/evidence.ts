@@ -374,3 +374,22 @@ export function identityCoverage(segments: IdentitySegment[], totalFrames: numbe
     .reduce((sum, segment) => sum + (segment.end_frame - segment.start_frame + 1), 0);
   return Math.round((covered / totalFrames) * 1000) / 1000;
 }
+
+/** Slow-motion steps offered for frame-by-frame checking. 1 is real time; nothing faster is offered. */
+export const PLAYBACK_RATES = [0.25, 0.5, 1] as const;
+
+/** Maps any input to one of PLAYBACK_RATES (nearest step); unusable input falls back to real time. */
+export function normalisePlaybackRate(value: unknown): number {
+  const number = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(number) || number <= 0) return 1;
+  let best: number = PLAYBACK_RATES[PLAYBACK_RATES.length - 1];
+  for (const rate of PLAYBACK_RATES) {
+    if (Math.abs(rate - number) < Math.abs(best - number)) best = rate;
+  }
+  return best;
+}
+
+/** Label such as "0.25×"; always built from a valid step, so it never shows an invented rate. */
+export function formatPlaybackRate(rate: number): string {
+  return `${normalisePlaybackRate(rate)}×`;
+}

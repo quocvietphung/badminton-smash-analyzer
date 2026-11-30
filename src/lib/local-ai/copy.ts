@@ -9,6 +9,8 @@ export type EvidenceCopy = {
   annotatedVideo: string;
   syncNote: string;
   keyboardHint: string;
+  playbackSpeed: string;
+  playbackSpeedNote: string;
   previousEvent: string;
   nextEvent: string;
   noEventThisWay: string;
@@ -138,6 +140,8 @@ const EN: EvidenceCopy = {
   annotatedVideo: "Annotated",
   syncNote: "Both videos stay in sync while you seek.",
   keyboardHint: "Keys (focus this bar): ← → one frame, Shift + ← → five frames, Space play/pause, Home/End first/last frame, [ ] previous/next event marker.",
+  playbackSpeed: "Playback speed",
+  playbackSpeedNote: "Slow motion only changes how fast the video plays. Frame index and time stay exact.",
   previousEvent: "Previous event marker",
   nextEvent: "Next event marker",
   noEventThisWay: "No further event marker in this direction",
@@ -294,6 +298,8 @@ const VI: EvidenceCopy = {
   annotatedVideo: "Đã chú thích",
   syncNote: "Hai video luôn đồng bộ khi bạn tua.",
   keyboardHint: "Phím (chọn thanh này): ← → một khung hình, Shift + ← → năm khung hình, Space phát/tạm dừng, Home/End khung đầu/cuối, [ ] mốc sự kiện trước/sau.",
+  playbackSpeed: "Tốc độ phát",
+  playbackSpeedNote: "Phát chậm chỉ đổi tốc độ phát video. Chỉ số khung hình và thời gian vẫn chính xác.",
   previousEvent: "Mốc sự kiện trước",
   nextEvent: "Mốc sự kiện sau",
   noEventThisWay: "Không còn mốc sự kiện theo hướng này",
@@ -450,6 +456,8 @@ const DE: EvidenceCopy = {
   annotatedVideo: "Annotiert",
   syncNote: "Beide Videos bleiben beim Spulen synchron.",
   keyboardHint: "Tasten (Leiste fokussieren): ← → ein Bild, Umschalt + ← → fünf Bilder, Leertaste Wiedergabe/Pause, Pos1/Ende erstes/letztes Bild, [ ] voriger/nächster Ereignismarker.",
+  playbackSpeed: "Wiedergabegeschwindigkeit",
+  playbackSpeedNote: "Zeitlupe ändert nur das Abspieltempo. Bildindex und Zeit bleiben exakt.",
   previousEvent: "Voriger Ereignismarker",
   nextEvent: "Nächster Ereignismarker",
   noEventThisWay: "Kein weiterer Ereignismarker in dieser Richtung",

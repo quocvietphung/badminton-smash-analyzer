@@ -85,3 +85,10 @@ Read from the repositories or papers listed. Code was read to understand the met
 |---|---|---|---|
 | `muxinc/media-chrome` | MIT (repository page; LICENSE file not opened) | README only: a media time range control with a time display. The hover behaviour was not described on the page and was not verified. | Idea only: a position readout that follows the pointer over the seek bar. SmashLab shows "seconds · frame index" for the frame under the pointer on the evidence timeline (`frameAtFraction`, own code; click-to-seek uses the same function, so the shown frame is the frame reached). Nothing copied. |
 | `arthur900530/automated-hit-frame-detection-for-badminton-match-analysis` | MIT (repository page) | README only. Command-line pipeline, no UI, no tests visible. | Not used. Hit-frame detection needs trained weights; no code or text copied. |
+
+## Reviewed for studio UI (30 Nov 2026, nightly)
+
+| Source | Licence (checked) | What was read | Decision |
+|---|---|---|---|
+| `hobtech-0310/bad-match-annotator` (fourth look) | No LICENSE file found | README (earlier review): variable playback speed next to frame stepping. | Idea only: a slow-motion selector (0.25×, 0.5×, 1×) in the evidence transport bar (`normalisePlaybackRate`, own code). No speed above real time is offered; frame index and time stay exact. Nothing copied. |
+| `videojs/video.js` | Apache-2.0 (LICENSE file read: "Copyright 2025-present Video.js contributors") | Licence only. The options page (`playbackRates`) could not be fetched in this session (host blocked), so its behaviour was not read. | Idea only, from the option name: a fixed list of playback-rate steps. No code, text or docs copied. |

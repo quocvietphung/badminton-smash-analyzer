@@ -17,6 +17,9 @@ import {
   identitySpans,
   indexBoxesByFrame,
   markerEvents,
+  normalisePlaybackRate,
+  PLAYBACK_RATES,
+  formatPlaybackRate,
   rulerTicks,
   statusColour,
   timeAtFrame,
@@ -64,6 +67,7 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
   const [loadFailed, setLoadFailed] = useState(false);
   const [currentFrame, setCurrentFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [rate, setRate] = useState(1);
   const [displayWidth, setDisplayWidth] = useState(0);
   const [showOverlay, setShowOverlay] = useState(true);
   const [showOutline, setShowOutline] = useState(true);
@@ -178,6 +182,14 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
       void annotated?.play().catch(() => undefined);
     } else {
       pauseBoth();
+    }
+  }
+
+  function changeRate(value: string) {
+    const next = normalisePlaybackRate(value);
+    setRate(next);
+    for (const video of [sourceRef.current, annotatedRef.current]) {
+      if (video) video.playbackRate = next;
     }
   }
 
@@ -369,6 +381,16 @@ export function EvidenceViewer({ apiBase, jobId, language, meta, revision, onCha
         >
           <ChevronRight size={16} aria-hidden />
         </button>
+        <label className={styles.check} title={copy.playbackSpeedNote}>
+          {copy.playbackSpeed}
+          <select value={rate} onChange={(event) => changeRate(event.target.value)}>
+            {PLAYBACK_RATES.map((step) => (
+              <option key={step} value={step}>
+                {formatPlaybackRate(step)}
+              </option>
+            ))}
+          </select>
+        </label>
         <span className={styles.readout}>{formatFrameTime(currentFrame, fps)}</span>
         <span className={styles.muted}>{copy.syncNote}</span>
         <span className={styles.muted}>{copy.keyboardHint}</span>

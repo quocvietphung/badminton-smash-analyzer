@@ -16,6 +16,9 @@ import {
   activeEventIndex,
   adjacentEvent,
   rulerTicks,
+  normalisePlaybackRate,
+  formatPlaybackRate,
+  PLAYBACK_RATES,
   transportKeyAction,
   validateIdentityDraft,
   type IdentityEvent,
@@ -209,4 +212,17 @@ test("frameAtFraction returns null for unusable input", () => {
   assert.equal(frameAtFraction(Number.NaN, 100), null);
   assert.equal(frameAtFraction(0.5, 0), null);
   assert.equal(frameAtFraction(0.5, Number.POSITIVE_INFINITY), null);
+});
+
+test("normalisePlaybackRate snaps to a slow-motion step and falls back to real time", () => {
+  assert.deepEqual([...PLAYBACK_RATES], [0.25, 0.5, 1]);
+  assert.equal(normalisePlaybackRate("0.5"), 0.5);
+  assert.equal(normalisePlaybackRate(0.3), 0.25);
+  assert.equal(normalisePlaybackRate(4), 1);
+  for (const bad of [0, -1, Number.NaN, "x", null, undefined]) assert.equal(normalisePlaybackRate(bad), 1);
+});
+
+test("formatPlaybackRate only labels valid steps", () => {
+  assert.equal(formatPlaybackRate(0.25), "0.25×");
+  assert.equal(formatPlaybackRate(7), "1×");
 });

@@ -1,0 +1,26 @@
+.readout { font-size: var(--t-xl); margin: 0 0 var(--s-2); }
+.waveWrap { border-top: 3px double var(--rule-strong); border-bottom: 1px solid var(--rule-strong); padding: var(--s-3) 0; }
+.slider { position: relative; cursor: ew-resize; }
+.slider:focus-visible { outline-offset: 4px; }
+.hoverTip { position: absolute; top: -26px; transform: translateX(-50%); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: var(--t-xs); padding: 1px 6px; pointer-events: none; white-space: nowrap; }
+.legendRow { display: flex; gap: var(--s-4); flex-wrap: wrap; font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); }
+.skeleton { height: 132px; background: linear-gradient(90deg, var(--paper-2), var(--rule), var(--paper-2)); background-size: 200% 100%; animation: sh 1.4s linear infinite; }
+@keyframes sh { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.transport { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-4) 0 var(--s-5); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+@media (min-width: 768px) { .cols { grid-template-columns: 280px minmax(0, 1fr); } }
+.list { list-style: none; padding: 0; margin: 0 0 var(--s-3); display: grid; gap: 2px; }
+.rowBtn { width: 100%; text-align: left; font: inherit; font-size: var(--t-sm); background: transparent; color: var(--ink); border: 0; border-bottom: 1px solid var(--rule); padding: var(--s-2) 0; cursor: pointer; display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; min-height: 44px; }
+.rowBtn:hover { background: var(--paper-2); }
+.video { margin: 0 0 var(--s-4); display: grid; gap: var(--s-2); } .video video { width: 100%; max-height: 60vh; background: #000; display: block; }
+/* The video and the shared lens canvas share one box, so the lens maps with the same object-fit letterboxing. */
+.viewSwitch { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.viewSwitch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.videoBox { position: relative; }
+.videoBox video { width: 100%; max-height: 60vh; background: #000; display: block; object-fit: contain; }
+.lens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lensState { position: absolute; left: var(--s-2); bottom: var(--s-2); margin: 0; padding: 2px var(--s-2); background: var(--paper); color: var(--ink); font-size: var(--t-xs); }
+/* Previous and next open item, as CVAT's issue list finds the nearest frame with an issue (MIT, idea only). */
+.openNav { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin: calc(-1 * var(--s-3)) 0 var(--s-5); padding-top: var(--s-2); border-top: var(--rule-w) dashed var(--rule); }
+.openLink { font: inherit; font-size: var(--t-sm); background: none; border: 0; padding: var(--s-1) 0; min-height: 40px; color: var(--warn); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

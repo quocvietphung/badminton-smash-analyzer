@@ -1,0 +1,23 @@
+.fig { margin: 0; }
+.court { width: 100%; max-width: 280px; height: auto; display: block; background: var(--paper-2); border: 1px solid var(--rule); }
+.lines { stroke: var(--ink-2); stroke-width: 0.5; }
+.net { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 1.5; }
+.p1 { fill: var(--p1); stroke: var(--paper); stroke-width: 0.5; }
+.p2 { fill: var(--p2); stroke: var(--paper); stroke-width: 0.5; }
+.p3 { fill: var(--p3); stroke: var(--paper); stroke-width: 0.5; }
+.p4 { fill: var(--p4); stroke: var(--paper); stroke-width: 0.5; }
+.cap { display: flex; gap: var(--s-4); flex-wrap: wrap; align-items: center; font-size: var(--t-xs); margin-top: var(--s-2); color: var(--ink-2); }
+.cap svg { vertical-align: -1px; }
+.legend { display: inline-flex; align-items: center; gap: 2px; font-family: var(--font-mono); }
+.legend i { font-style: normal; width: 20px; height: 20px; display: inline-grid; place-items: center; color: var(--ink); border: 1px solid var(--rule); }
+.legend i:nth-of-type(n+4) { color: var(--paper); }
+.band0 { fill: var(--c1); }
+.band1 { fill: var(--c2); }
+.band2 { fill: var(--c3); }
+.band3 { fill: var(--c4); }
+.band4 { fill: var(--c5); }
+.legend .band0 { background: var(--c1); } .legend .band1 { background: var(--c2); } .legend .band2 { background: var(--c3); } .legend .band3 { background: var(--c4); } .legend .band4 { background: var(--c5); }
+.legend .band0, .legend .band1, .legend .band2, .legend .band3, .legend .band4 { fill: none; }
+.spark { width: 100%; height: 40px; display: block; }
+.sparkLine { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.sparkDot { fill: var(--ink); }

@@ -6,6 +6,7 @@ node_modules
 .next
 .git
 .claude
+.local
 .venv
 .venv-*
 backend

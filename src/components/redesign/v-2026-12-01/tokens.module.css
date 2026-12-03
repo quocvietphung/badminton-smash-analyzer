@@ -1,0 +1,13 @@
+.wide { grid-column: 1 / -1; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table thead th { font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); font-weight: 600; }
+.table tbody th { font-weight: 500; }
+.swatch { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-strong); vertical-align: -3px; margin-right: 4px; }
+.pass { color: var(--ok); font-weight: 600; }
+.fail { color: var(--warn); font-weight: 600; }
+.h3 { font-size: var(--fs-2); text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); margin: var(--sp-5) 0 var(--sp-2); }
+.typeRow { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: baseline; }
+.spaceRow { display: flex; gap: var(--sp-3); align-items: end; }
+.space { display: block; height: 16px; background: var(--accent); border-radius: 2px; }

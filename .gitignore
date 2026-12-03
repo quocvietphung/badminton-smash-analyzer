@@ -62,3 +62,4 @@ backend/.ruff_cache/
 # Local secrets and generated tokens (never committed)
 .local/
 .env.azure.local
+/docker-compose.override.yml

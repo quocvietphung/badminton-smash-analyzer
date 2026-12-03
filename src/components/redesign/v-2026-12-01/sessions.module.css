@@ -1,0 +1,29 @@
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: var(--sp-3) var(--sp-2); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table th { font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); padding: 0; }
+.table tbody tr:hover { background: var(--panel-2); }
+.sortBtn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; font-weight: 700; padding: var(--sp-3) var(--sp-2); cursor: pointer; min-height: 40px; }
+.sortBtn:hover { color: var(--text); }
+.name { font-weight: 600; }
+.state { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 10px 1px 8px; font-size: var(--fs-2); white-space: nowrap; }
+.state[data-state="running"] { border-color: var(--accent); color: var(--accent-text); }
+.state[data-state="completed"] { color: var(--ok); border-color: var(--ok); }
+.state[data-state="failed"] { color: var(--warn); border-color: var(--warn); }
+.state[data-state="running"] svg { animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.prog { display: grid; grid-template-columns: minmax(80px, 160px) auto; gap: var(--sp-2); align-items: center; }
+.err { color: var(--warn); font-size: var(--fs-2); }
+.notice { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); border: 1px dashed var(--line-strong); border-radius: var(--r-2); flex-wrap: wrap; }
+.notice p { margin: 0; flex: 1; min-width: 200px; }
+.notice[data-kind="error"] { border-color: var(--warn); color: var(--warn); }
+@media (max-width: 767px) {
+  .table thead { position: absolute; left: -9999px; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr { border: 1px solid var(--line); border-radius: var(--r-1); margin-bottom: var(--sp-3); padding: var(--sp-2); }
+  .table td { border: 0; padding: 4px var(--sp-2); }
+}
+@media (prefers-reduced-motion: reduce) { .state[data-state="running"] svg { animation: none; } }
+
+.liveActions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-3); }
+.table tr[aria-current="true"] td { background: var(--panel-2); }

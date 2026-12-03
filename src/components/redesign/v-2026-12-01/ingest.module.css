@@ -1,0 +1,20 @@
+/* Real ingest: sample cards with the backend's thumbnail, the licence block, mode choice, upload and job facts. */
+.col { display: grid; gap: var(--sp-4); min-width: 0; }
+.sample:disabled { cursor: not-allowed; opacity: 0.7; }
+.thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 4px; background: var(--line); flex: 0 0 auto; }
+.sampleText { display: grid; gap: 2px; min-width: 0; }
+.sampleTitle { font-weight: 650; overflow-wrap: anywhere; }
+.meta { font-family: var(--mono); font-size: var(--fs-1); color: var(--text-dim); }
+.credit { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--sp-3); margin: var(--sp-3) 0 0; padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-1); font-size: var(--fs-2); }
+.credit dt, .facts dt { color: var(--text-dim); }
+.credit dd, .facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.url { font-family: var(--mono); font-size: var(--fs-1); }
+.modes { border: 0; margin: var(--sp-3) 0 0; padding: 0; min-width: 0; }
+.legend { font-size: var(--fs-2); color: var(--text-dim); margin-bottom: var(--sp-2); padding: 0; }
+.upload { display: grid; gap: var(--sp-1); margin-top: var(--sp-3); }
+.jobLine { margin: 0 0 var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: baseline; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--sp-3); margin: var(--sp-3) 0 0; font-size: var(--fs-2); }
+.notice { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); border: 1px dashed var(--line-strong); border-radius: var(--r-2); flex-wrap: wrap; }
+.notice p { margin: 0; flex: 1; min-width: 200px; color: var(--text); }
+.notice[data-kind="error"] { border: 1px solid var(--warn); }
+.notice[data-kind="error"] > svg { color: var(--warn); }

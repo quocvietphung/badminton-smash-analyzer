@@ -17,7 +17,7 @@ from app.config import Settings
 from app.pipeline.media import MediaError, probe_video
 from app.pipeline.runner import AnalysisRunner, PipelineOptions
 from app.analytics import trajectory_rules as R
-from app.services import match_document
+from app.services import match_document, shot_classification
 from app.services.store import JobQueue, SqliteStore
 
 logger = logging.getLogger("smashlab.worker")
@@ -104,6 +104,7 @@ class AnalysisWorker(threading.Thread):
                 logger.error("job %s failed the trajectory dataset: %s", job_id, self.last_error)
                 self._store.mark_failed(job_id, exc.code, str(exc))
             else:
+                shot_classification.collect_pose(self._store, job, self._settings.models_dir, pending=True)
                 self._store.mark_completed(job_id)
                 self.processed += 1
         finally:

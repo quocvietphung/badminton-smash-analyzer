@@ -1,0 +1,62 @@
+.wb { height: calc(100dvh - 26px - 52px); min-height: 560px; display: flex; flex-direction: column; min-width: 0; }
+.group { flex: 1; min-height: 0; }
+.pane { min-width: 0; min-height: 0; overflow: auto; background: var(--bg); padding: var(--sp-3); }
+.sepH, .sepV { background: var(--line); transition: background var(--dur-1) var(--ease); position: relative; }
+.sepH { width: 5px; } .sepV { height: 5px; }
+.sepH:hover, .sepV:hover, .sepH[data-separator="active"], .sepV[data-separator="active"], .sepH:focus-visible, .sepV:focus-visible { background: var(--accent); outline: none; }
+.sepH::after, .sepV::after { content: ""; position: absolute; inset: 0; margin: auto; background: var(--line-strong); border-radius: 2px; }
+.sepH::after { width: 1px; height: 32px; } .sepV::after { height: 1px; width: 32px; }
+
+.stageWrap { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: var(--sp-4); align-items: center; height: 100%; }
+@media (max-width: 599px) { .stageWrap { grid-template-columns: minmax(0, 1fr); } }
+.stageSvg { height: min(100%, 420px); max-height: 100%; width: auto; max-width: 100%; display: block; margin: 0 auto; aspect-ratio: 73 / 146; }
+.readout { justify-items: start; display: grid; gap: var(--sp-2); }
+.big { font-family: var(--mono); font-size: var(--fs-6); font-weight: 700; letter-spacing: -0.02em; }
+.player { transition: transform var(--dur-1) linear; }
+
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin: calc(var(--sp-3) * -1) calc(var(--sp-3) * -1) var(--sp-3); }
+.tab { flex: 1; min-height: 38px; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-dim); font: inherit; font-weight: 600; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.tab:hover { color: var(--text); }
+.evList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.evItem { border: 1px solid var(--line); border-radius: var(--r-1); padding: var(--sp-2) var(--sp-3); background: var(--panel); display: grid; gap: 2px; }
+
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); background: var(--panel); }
+.iconBtn { width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: var(--r-1); border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--text); cursor: pointer; transition: background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease); }
+.iconBtn:hover:not(:disabled) { background: var(--line); }
+.iconBtn:active:not(:disabled) { transform: translateY(1px); }
+.iconBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+.iconBtn[data-primary="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.tcode { font-family: var(--mono); font-size: var(--fs-4); font-weight: 700; padding: 0 var(--sp-2); }
+.gap { flex: 1; }
+.rateBtn { min-width: 52px; font-family: var(--mono); font-size: var(--fs-2); width: auto; padding: 0 var(--sp-2); }
+
+.tlRow { display: grid; grid-template-columns: 148px minmax(0, 1fr); background: var(--panel); }
+.laneLabels { list-style: none; margin: 0; padding: 0; border-right: 1px solid var(--line); font-size: var(--fs-2); color: var(--text-dim); }
+.laneLabels li { display: flex; align-items: center; gap: 6px; padding: 0 var(--sp-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shapeDia, .shapeDot, .shapeSq, .shapeTri { width: 9px; height: 9px; flex: 0 0 auto; }
+.shapeSq { background: var(--p3); } .shapeTri { background: var(--p4); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.shapeDia { background: var(--p1); transform: rotate(45deg) scale(0.85); } .shapeDot { background: var(--p2); border-radius: 50%; }
+.tlCanvasWrap { position: relative; min-width: 0; overflow: hidden; }
+.tlCanvas { display: block; touch-action: none; cursor: crosshair; }
+.tlHover { position: absolute; right: 6px; top: 2px; font-family: var(--mono); font-size: var(--fs-1); color: var(--text-dim); pointer-events: none; }
+@media (max-width: 599px) { .tlRow { grid-template-columns: 84px minmax(0, 1fr); } .laneLabels { font-size: var(--fs-1); } .laneLabels li { white-space: normal; line-height: 1.1; } }
+.charts { padding: var(--sp-3); display: grid; gap: var(--sp-3); grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--bg); }
+@media (max-width: 899px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+.chartCap { font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); font-weight: 700; margin-bottom: 4px; }
+.stackMobile { display: flex; flex-direction: column; }
+@media (max-width: 899px) { .stageSvg { height: 260px; } .stageWrap { height: auto; } .laneLabels li { overflow: hidden; } }
+
+/* Local analysis: the video at the playhead, with a source switch and a readout above it. */
+.liveStage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--sp-2); height: 100%; min-height: 0; }
+.liveBar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.video { display: block; width: 100%; height: 100%; min-height: 180px; object-fit: contain; background: #000; border-radius: var(--r-1); }
+.videoError { align-self: center; justify-self: center; color: var(--warn); text-align: center; max-width: 42ch; }
+.liveFacts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); margin: 0; font-size: var(--fs-2); }
+.liveFacts dt { color: var(--text-dim); }
+.liveFacts dd { margin: 0; overflow-wrap: anywhere; }
+.chartLegend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--fs-1); color: var(--text-dim); margin-top: 4px; }
+/* The video and the shared lens canvas share one box, so the lens maps with the same object-fit letterboxing. */
+.videoBox { position: relative; min-height: 180px; height: 100%; }
+.lens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lensState { position: absolute; left: var(--sp-2); bottom: var(--sp-2); margin: 0; padding: 2px var(--sp-2); background: var(--panel); color: var(--text); border-radius: var(--r-1); font-size: var(--fs-2); }

@@ -9,6 +9,7 @@
 #   scripts/download-test-data.sh                 download missing files, verify, trim samples, write manifests
 #   scripts/download-test-data.sh --verify-only   check existing files and checksums only (no network)
 #   scripts/download-test-data.sh --export        also export TrackNetV3 ONNX (needs backend/.venv-dev with torch)
+#   scripts/download-test-data.sh --pose          also prepare the optional RTMPose-S ONNX model
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,11 +17,13 @@ cd "$REPO_ROOT"
 
 MODE="download"
 EXPORT=0
+POSE=0
 for arg in "$@"; do
   case "$arg" in
     --verify-only) MODE="verify" ;;
     --export) EXPORT=1 ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    --pose) POSE=1 ;;
+    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -106,6 +109,26 @@ if [[ "$EXPORT" == "1" ]]; then
 fi
 check_file "models/tracknetv3/tracknetv3_tracknet.onnx" "282d06a846ba94bfe7f5c51436f5b67c5de7230324b7d715ba6727b20e9feb31" "TrackNet ONNX (exported from the checkpoint)" || true
 check_file "models/tracknetv3/tracknetv3_inpaintnet.onnx" "4d765485e51146c0e29f384156602165e69293f269cfa84a7a6add30dd443df8" "InpaintNet ONNX (exported from the checkpoint)" || true
+
+POSE_FILE="models/rtmpose/rtmpose-s.onnx"
+POSE_SHA="9aeb635b83f86aea45cf45d85798f7eba1a162de8e0d721c44e54fe5eebaf47d"
+if [[ "$POSE" == "1" && "$MODE" == "download" && ! -f "$POSE_FILE" ]]; then
+  POSE_ARCHIVE="models/rtmpose/download/rtmpose-s.zip"
+  POSE_ARCHIVE_SHA="7673922e531014906ca4f0f239b7e233b740146a10b632deaa2a28d45470d802"
+  POSE_URL="https://huggingface.co/Tau-J/RTMPose/resolve/main/rtmposev1/onnx_sdk/rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.zip"
+  if [[ ! -f "$POSE_ARCHIVE" ]]; then
+    fetch "$POSE_URL" "$POSE_ARCHIVE"
+  fi
+  if check_file "$POSE_ARCHIVE" "$POSE_ARCHIVE_SHA" "RTMPose-S archive (Apache-2.0)"; then
+    unzip -p "$POSE_ARCHIVE" '*/end2end.onnx' > "${POSE_FILE}.part"
+    if check_file "${POSE_FILE}.part" "$POSE_SHA" "RTMPose-S ONNX"; then
+      mv "${POSE_FILE}.part" "$POSE_FILE"
+    fi
+  fi
+fi
+if [[ "$POSE" == "1" || -f "$POSE_FILE" ]]; then
+  check_file "$POSE_FILE" "$POSE_SHA" "RTMPose-S ONNX (optional shot pose)" || true
+fi
 
 echo "== Raw clips (Wikimedia Commons, CC BY 3.0 / CC BY-SA 4.0 / public domain)"
 RAW_DIR="data/raw/commons"

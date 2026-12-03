@@ -21,6 +21,12 @@ Sample A footage in the walkthrough and stills is by Badminton Sphere, via [Wiki
 
 ## Reading the results
 
+The [local replay workspaces](http://localhost:3002/redesign) open the same saved Docker analyses in four views.
+**Shot Atlas** compares shuttle paths at the same scale, opens the video at a contact frame, and exports shot
+evidence as JSON or CSV. It can combine trajectory with local RTMPose observations around the contact.
+**Courtside** replays rally chapters, **Cutting Room** aligns evidence tracks on one timeline, and **Almanac**
+provides a match report and correction queue. [Shot Atlas evidence and model setup](docs/SHOT_TRAJECTORY_RULES.md#shot-atlas-evidence-with-pose)
+
 SmashLab is a research prototype. Shot labels are **trajectory estimates · unverified**. Contact and rally candidates are heuristic, and the sample evaluation has no ground-truth accuracy scores.
 
 - **Shuttle motion** uses image-space `px/s` from valid TrackNet detection steps. Confirmed contacts and candidate speeds appear separately in the summary.
@@ -85,6 +91,7 @@ scripts/download-test-data.sh --verify-only
 ```
 
 For an existing installation, `--verify-only` checks the assets on disk without downloading anything.
+Add `--pose` to prepare the optional RTMPose-S model for Shot Atlas.
 
 ### 2. Start the Docker stack
 

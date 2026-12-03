@@ -1,0 +1,61 @@
+.panel {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.header p {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+}
+
+.header strong {
+  font-size: 1.125rem;
+}
+
+.header span,
+.header small,
+.details {
+  font-size: 0.875rem;
+}
+
+.header small {
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+}
+
+.details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+.metrics > div {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+}
+
+.metrics dt {
+  font-size: 0.75rem;
+}
+
+.metrics dd {
+  margin: 0.125rem 0 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}

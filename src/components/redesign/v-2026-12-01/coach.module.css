@@ -1,0 +1,26 @@
+.thread { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: grid; gap: var(--sp-3); }
+.msg { max-width: 70ch; padding: var(--sp-3); border-radius: var(--r-2); border: 1px solid var(--line); background: var(--panel-2); }
+.msg[data-role="user"] { justify-self: end; background: var(--panel); border-color: var(--line-strong); }
+.msg[data-role="coach"] { border-left: 3px solid var(--accent); }
+.who { margin: 0 0 2px; font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); font-weight: 700; }
+.text { margin: 0; font-size: var(--fs-4); }
+.cites { margin: var(--sp-2) 0 0; font-size: var(--fs-2); color: var(--text-dim); display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.form { display: flex; gap: var(--sp-2); }
+.input { flex: 1; min-width: 0; min-height: 40px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-1); color: var(--text); font: inherit; padding: 0 var(--sp-3); }
+.input::placeholder { color: var(--text-dim); }
+/* Real Coach: availability notice, what is sent, number check per answer, suggestions. */
+.notice { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-strong); border-radius: var(--r-2); margin-bottom: var(--sp-3); flex-wrap: wrap; }
+.notice p { margin: 0; flex: 1; min-width: 200px; }
+.notice[data-kind="warn"] { border-color: var(--warn); }
+.notice[data-kind="warn"] > svg { color: var(--warn); }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sent { margin: 0 0 var(--sp-3); font-size: var(--fs-2); }
+.sent summary { cursor: pointer; color: var(--text-dim); }
+.sentList { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--sp-3); margin: var(--sp-2) 0 0; }
+.sentList dt { color: var(--text-dim); }
+.sentList dd { margin: 0; }
+.check { display: flex; gap: 6px; align-items: flex-start; margin: var(--sp-2) 0 0; font-size: var(--fs-2); color: var(--text-dim); }
+.check svg { flex: none; margin-top: 2px; }
+.check[data-status="ok"] svg { color: var(--ok); }
+.check[data-status="warning"] svg { color: var(--warn); }
+.suggest { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }

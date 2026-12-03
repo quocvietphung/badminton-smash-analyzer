@@ -20,7 +20,7 @@ from app.pipeline.runner import AnalysisRunner, PipelineOptions
 from app.services import corrections as corrections_service
 from app.services import match_document
 from app.services import sessions as sessions_service
-from app.services import shot_dataset
+from app.services import shot_classification, shot_dataset
 from app.services.evaluation import summarise_jobs
 from app.services.samples import list_samples, load_manifest, resolve_sample
 from app.services.thumbnails import make_thumbnail
@@ -429,6 +429,22 @@ def get_match(request: Request, job_id: str):
 
 def _match_document(request: Request, job) -> dict:
     return match_document.for_job(request.app.state.store, job)
+
+
+@router.get("/api/v1/analyses/{job_id}/shot-classification")
+@router.post("/api/v1/analyses/{job_id}/shot-classification")
+def get_shot_classification(request: Request, job_id: str):
+    """Read the estimate, or build local pose for an existing analysis on POST."""
+    job = _job_or_404(request, job_id)
+    if job.status != "completed":
+        raise _error(409, "not_ready", f"The analysis is {job.status}.")
+    store = request.app.state.store
+    status = None
+    if request.method == "POST":
+        status = shot_classification.collect_pose(store, job, request.app.state.settings.models_dir)
+        if status == "busy":
+            raise _error(409, "pose_busy", "Pose extraction is already running. Try again when it finishes.")
+    return JSONResponse(shot_classification.for_job(store, job, pose_status=status), headers={"Cache-Control": "no-store"})
 
 
 def _write_sha256(output_dir: str, digest: str) -> None:

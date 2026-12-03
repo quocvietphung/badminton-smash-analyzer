@@ -1,0 +1,8 @@
+.segment { display: inline-flex; flex-wrap: wrap; border: var(--rule-w, 1px) solid var(--rule-strong); border-radius: 2px; overflow: hidden; }
+.segItem {
+  font: inherit; font-size: var(--t-sm); padding: var(--s-2) var(--s-4); min-height: 44px; cursor: pointer;
+  background: transparent; color: var(--ink); border: 0; border-right: 1px solid var(--rule);
+}
+.segItem:last-child { border-right: 0; }
+.segItem:hover { background: var(--paper-2); }
+.segItem[data-on="true"] { background: var(--ink); color: var(--paper); font-weight: 700; }

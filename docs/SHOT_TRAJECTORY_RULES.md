@@ -97,3 +97,46 @@ px/s uses a rejected frame; a failure stops the job with the reason.
 
 No human-labelled ground truth covers the six classes for these videos. No accuracy, F1 or confusion matrix on real video
 is reported. The synthetic fixtures test the algorithm only and are never shown as video results.
+
+## Shot Atlas evidence with pose
+
+Shot Atlas reads the current timeline from `GET /api/v1/analyses/{job_id}/shot-classification`.
+The export `smashlab.shot-classification/v1` joins the six trajectory scores, the player's court context, optional
+RTMPose evidence and the person's label on the same contact ID and frame. The CSV uses the same class and source
+shown in the Atlas. The older v2 JSONL is the trajectory baseline.
+
+RTMPose-S runs on the CPU using the tracked hitter's video crop in a short window on both sides of the contact frame.
+A marked hit frame takes precedence for the pose window. The wrist nearest the shuttle fixes the arm for the window
+when the association is unambiguous. If the confirmed track, shoulder, elbow or wrist observations are insufficient,
+the estimate uses the trajectory scores. The wrist-to-shoulder image height adjusts the overhead classes' scores by
+at most 15% before normalisation. Wrist motion and elbow angle are displayed as evidence. All automatic suggestions
+require review. Confirmed labels remain in the corrections file.
+
+The worker computes pose for new analyses when the model exists. For a saved analysis, **Analyse pose locally** runs
+the same step and stores only pose features under `derived/shot_pose_v1.json`. The app uses
+`models/rtmpose/rtmpose-s.onnx`, the `end2end.onnx` member from the RTMPose-S archive listed in the reference review.
+The model file is checked before use. Video decoding, ONNX inference and export stay on the local machine.
+
+### Build and evaluate
+
+The standard Compose build includes all four replay workspaces at `http://localhost:3002/redesign`. The optional
+`--pose` flag downloads RTMPose-S if needed and verifies its checksum before it is used.
+
+```bash
+scripts/download-test-data.sh --pose
+docker compose up -d --build
+```
+
+For an independently labelled ShuttleSet clip, export **Download shot evidence (JSON)** from Shot Atlas. Choose
+the annotation CSV for the exact match and set, and verify the source-video frame range, frame rate and frame
+origin before scoring. The CLI assumes the clip preserves source frames one to one and uses an exclusive end frame.
+
+```bash
+python backend/tools/evaluate_shuttle_set.py shot-evidence.json set1.csv \
+  --match HELD_OUT_MATCH_ID --start SOURCE_FIRST_FRAME --end SOURCE_END_FRAME --tolerance 3
+```
+
+The report includes contact precision and recall at the specified frame tolerance, plus per-class F1 and a
+confusion matrix on matched shots in the six supported classes. Classes absent from the matched labels show no F1.
+The two score columns compare the trajectory baseline with the estimate that uses pose where available. Keep entire
+matches independent of tuning. The included sample videos currently have no aligned annotations for this benchmark.

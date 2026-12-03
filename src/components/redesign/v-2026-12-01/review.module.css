@@ -1,0 +1,48 @@
+.grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.col { display: grid; gap: var(--sp-4); min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.item { width: 100%; text-align: left; display: grid; gap: 4px; padding: var(--sp-3); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-1); color: var(--text); font: inherit; cursor: pointer; min-height: 56px; }
+.item:hover { border-color: var(--line-strong); }
+.item[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.itemTop { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: space-between; align-items: center; }
+.status { display: inline-flex; gap: 6px; align-items: center; font-size: var(--fs-2); font-weight: 600; }
+.statusWarn { color: var(--warn); }
+.statusOk { color: var(--ok); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+.cmp { border: 1px solid var(--line); border-radius: var(--r-1); padding: var(--sp-3); display: grid; gap: 4px; background: var(--panel-2); }
+.cmpHead { font-size: var(--fs-1); text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-dim); }
+.cmpRaw { border-style: dashed; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.pre { margin: 0; padding: var(--sp-3); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-1); font-family: var(--mono); font-size: var(--fs-2); overflow: auto; max-height: 260px; white-space: pre; }
+.muted { color: var(--text-dim); }
+.calGrid { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.calSvg { width: 100%; height: auto; max-height: 220px; }
+.dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px var(--sp-3); }
+.dl dt { color: var(--text-dim); }
+.dl dd { margin: 0; font-family: var(--mono); }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .compare { grid-template-columns: 1fr; } .calGrid { grid-template-columns: 90px minmax(0, 1fr); } }
+/* Real corrections: assignment, frame interval, note and the saved list. */
+.liveForm { display: grid; gap: var(--sp-3); margin-top: var(--sp-3); }
+.fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.legend { font-size: var(--fs-2); color: var(--text-dim); margin-bottom: var(--sp-2); padding: 0; }
+.frames { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; }
+.field { display: grid; gap: 4px; font-size: var(--fs-2); min-width: 0; }
+.field input, .field textarea { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--r-1); padding: 6px var(--sp-2); min-height: 36px; }
+.field input { width: 9ch; font-family: var(--mono); }
+.field textarea { width: 100%; resize: vertical; }
+.ok, .err { display: flex; gap: 6px; align-items: center; margin: 0; }
+.ok svg { color: var(--ok); }
+.err svg { color: var(--warn); }
+.saved { margin: 0 0 var(--sp-3); padding-left: 0; list-style: none; display: grid; gap: var(--sp-2); font-size: var(--fs-2); }
+.saved li { padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-1); background: var(--panel-2); overflow-wrap: anywhere; }
+
+/* AI shot suggestions */
+.shotGrid { display: grid; gap: var(--s-4, 16px); }
+@media (min-width: 768px) { .shotGrid { grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); } }
+.shotList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 360px; overflow: auto; }
+.shotBox { display: grid; gap: 8px; border: 1px dashed currentColor; padding: 12px; }
+.shotWhy { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.evalTable { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+.evalTable th, .evalTable td { border: 1px solid currentColor; padding: 3px 8px; text-align: left; }
+.evalTable caption { text-align: left; font-weight: 600; padding: 4px 0; }

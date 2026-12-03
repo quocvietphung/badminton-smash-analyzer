@@ -1,0 +1,24 @@
+.fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-2); }
+.fieldset:disabled { opacity: 0.6; }
+.sample { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); border: 1px solid var(--rule); cursor: pointer; min-height: 52px; transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.sample:hover { border-color: var(--ink); }
+.sample[data-on="true"] { border-color: var(--ink); background: var(--paper-2); box-shadow: inset 4px 0 0 var(--accent); }
+.sampleId { font-family: var(--font-display); font-size: var(--t-xl); width: 1.5em; }
+.drop { display: block; padding: var(--s-4); border: 1px dashed var(--ink-2); cursor: pointer; text-align: center; color: var(--ink-2); position: relative; }
+.drop:hover, .drop:focus-within { border-color: var(--ink); color: var(--ink); }
+.file { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.actions { display: flex; gap: var(--s-3); flex-wrap: wrap; margin: var(--s-5) 0; }
+.progress { max-width: 560px; }
+.bar { height: 10px; border: 1px solid var(--ink); }
+.fill { height: 100%; background: repeating-linear-gradient(135deg, var(--accent) 0 6px, transparent 6px 9px); background-color: var(--accent); transition: width 200ms linear; }
+.stages { list-style: none; padding: 0; margin: var(--s-3) 0; display: grid; gap: var(--s-1); font-size: var(--t-sm); }
+.stages li[data-state="todo"] { color: var(--ink-2); }
+.stages li[data-state="active"] { font-weight: 700; }
+.mark { display: inline-block; width: 1.2em; font-family: var(--font-mono); }
+@media (prefers-reduced-motion: reduce) { .fill, .sample { transition: none; } }
+.thumb { width: 72px; height: 40px; object-fit: cover; flex: none; background: var(--paper-2); }
+.sample[data-missing="true"] { opacity: 0.65; cursor: not-allowed; }
+.modes { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; margin-top: var(--s-3); }
+.mode { display: inline-flex; gap: var(--s-1); align-items: center; min-height: 44px; }
+.err { border-left: 3px solid var(--warn); padding-left: var(--s-3); max-width: 68ch; }
+.progress h2 { margin-top: var(--s-4); }

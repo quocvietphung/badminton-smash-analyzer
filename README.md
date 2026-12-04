@@ -2,11 +2,13 @@
 
 SmashLab analyses badminton clips on your computer. Its local backend tracks the shuttle and players. Shot Atlas compares trajectories and lets you review each contact at its source frame. The optional AI Coach answers from the selected analysis.
 
-[![Play the Shot Atlas demo. The preview shows a source frame alongside trajectory evidence and review controls.](docs/media/smashlab-demo-cover.png)](docs/media/smashlab-demo.mp4?raw=true)
+## Demo · Sample B
 
-[**Watch the Shot Atlas demo · MP4 · 1:09**](docs/media/smashlab-demo.mp4?raw=true). A Playwright recording of a local video upload, frame review, RTMPose evidence, JSON and CSV exports, the Ollama Coach, and the 375 px layout.
+**Wang Zhiyi vs Han Yue, China Open 2025.** The Playwright recording shows 10 candidate contacts in Shot Atlas, frame stepping, RTMPose evidence, JSON and CSV exports, the local Ollama Coach, and the 375 px layout.
 
-The footage is the trimmed 1932 badminton demonstration by Polygoon Hollands Nieuws, held by the Netherlands Institute for Sound and Vision. The [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Demonstratie_badminton.webm) identifies it as public domain.
+https://github.com/user-attachments/assets/7a7d2460-e8ee-4011-aec7-87a701820dd0
+
+[Download the demo MP4](docs/media/smashlab-demo.mp4?raw=true). Select **B · Rally with fast shuttle exchanges** in **Videos** to replay the source footage on your computer. The public demo shows the derived tracks and measurements. Badminton Sphere is credited on the [Wikimedia Commons source page](https://commons.wikimedia.org/wiki/File:Wang_Zhiyi_triumph_in_all-Chinese_China_Open_finals_I_China_Open_2025.webm), which lists CC BY 3.0 and shows a pending license review.
 
 ## Shot Atlas
 

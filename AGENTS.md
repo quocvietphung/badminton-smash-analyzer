@@ -10,7 +10,7 @@ SmashLab is an offline badminton video analysis platform. A user analyses a matc
 - Run the web studio and FastAPI directly on the host. Do not deploy to Azure or Vercel production without explicit approval.
 - Layout:
   - `src/app/`: Next.js App Router pages and `api/` route handlers. `api/ai/chat` is the AI Coach.
-  - `src/components/`: UI. `local-ai-lab.tsx` is Video Analysis, `session-library.tsx` is Sessions, `analysis-chatbot.tsx` is the AI Coach.
+  - `src/components/redesign/v-2026-12-03/`: Shot Atlas at `/`, with Videos, Atlas, Study and Ask.
   - `src/lib/`: client helpers, the video-analysis snapshot, RAG and the offline pose modules.
   - `src/workers/` and `src/lib/pose-*`, `src/lib/multi-pose-tracker.ts`: MediaPipe pose code kept for offline pose analysis.
   - `tests/`: Node test files run with `--experimental-strip-types`.

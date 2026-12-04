@@ -119,7 +119,7 @@ The model file is checked before use. Video decoding, ONNX inference and export 
 
 ### Build and evaluate
 
-The local studio includes all four replay workspaces at `http://localhost:3000/redesign`. The optional
+Shot Atlas opens at `http://localhost:3000/`. The optional
 `--pose` flag downloads RTMPose-S if needed and verifies its checksum before it is used.
 
 ```bash

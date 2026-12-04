@@ -1,44 +1,26 @@
 # SmashLab
 
-SmashLab analyses badminton clips on your computer. Its local backend tracks the shuttle and players, then produces an annotated replay, a shot timeline and frame-level evidence. The optional AI Coach uses derived analysis data to answer questions about the selected session.
+SmashLab analyses badminton clips on your computer. Its local backend tracks the shuttle and players. Shot Atlas compares trajectories and lets you review each contact at its source frame. The optional AI Coach answers from the selected analysis.
 
-[![Play the SmashLab demo. The preview shows the annotated Cutting Room replay and its frame-level event timeline.](docs/media/smashlab-demo-cover.png)](docs/media/smashlab-demo.mp4?raw=true)
+[![Play the Shot Atlas demo. The preview shows a source frame alongside trajectory evidence and review controls.](docs/media/smashlab-demo-cover.png)](docs/media/smashlab-demo.mp4?raw=true)
 
-[**Watch the full demo · MP4 · 2:26**](docs/media/smashlab-demo.mp4?raw=true). Recorded in Chrome with Playwright, using the native FastAPI backend and a local Ollama model.
+[**Watch the Shot Atlas demo · MP4 · 1:09**](docs/media/smashlab-demo.mp4?raw=true). A Playwright recording of a local video upload, frame review, RTMPose evidence, JSON and CSV exports, the Ollama Coach, and the 375 px layout.
 
-| Time | Demo chapter |
-|---|---|
-| 0:00 | Select a sample and start a local MP4 upload and analysis |
-| 0:12 | Annotated and original replay, trajectory views and JSONL export |
-| 0:36 | Calibrated court map and motion metrics |
-| 0:45 | Shot Atlas study, manual label and JSON/CSV exports |
-| 1:04 | RTMPose measurements and classification scores |
-| 1:13 | Courtside rally replay, Cutting Room timeline and Almanac report |
-| 1:46 | AI Coach answers with Ollama and opens the data report |
-| 2:03 | Saved sessions, EN/VI/DE and appearance |
-| 2:16 | Mobile Studio and Shot Atlas at 375 px |
+The footage is the trimmed 1932 badminton demonstration by Polygoon Hollands Nieuws, held by the Netherlands Institute for Sound and Vision. The [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Demonstratie_badminton.webm) identifies it as public domain.
 
-The main footage is the trimmed 1932 badminton demonstration by Polygoon Hollands Nieuws, held by the Netherlands Institute for Sound and Vision. The [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Demonstratie_badminton.webm) identifies it as public domain. The sample library thumbnails for A and B use Badminton Sphere footage listed as [CC BY 3.0 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wang_Zhiyi_triumph_in_all-Chinese_China_Open_finals_I_China_Open_2025.webm). Sample C is listed as [CC BY-SA 4.0 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Badmington_Competition_EuroGames_2_2023_in_Wankdork,_Bern.webm).
+## Shot Atlas
 
-## Studio
-
-- **Video analysis** accepts MP4 or MOV clips up to 200 MB and 120 seconds and offers four prepared samples. Results include an Annotated/Original replay toggle, player summaries, court occupancy, contact positions, distance covered and the **Shot speed monitor**.
-- **Shot trajectory** follows the selected contact. **Actual 2D** plots shuttle positions over a video frame and identifies TrackNet detections, InpaintNet fills and rejected points. **Side view** illustrates a class template for the selected shot.
-- **Details** contains the **Shot timeline**, evidence, corrections, models and statistics. Each timeline row has a timestamp, source frame, player, contact status, evidence quality and a rule-based estimate from six classes: smash, clear, drop, drive, net shot and lift. **Export shot trajectory dataset** saves one JSONL record per row. Manual labels and contact corrections are stored separately from raw inference.
-- **Saved sessions** reopens completed analyses and shows run history, tracking coverage and measured processing metrics. **AI Coach** answers from the selected analysis and relevant references. **Settings** includes English, Vietnamese and German.
+- **Videos** opens the latest saved analysis of each video and its run history. Analyse one of four samples or upload a local MP4 or MOV up to 200 MB and 120 seconds.
+- **Atlas** compares shuttle paths at the same scale, filters by review status or shot type, and exports shot evidence as JSON or CSV.
+- **Study** opens a candidate contact at its source frame. Step through the replay, inspect trajectory and RTMPose evidence where available, and save a manual label or contact decision. Corrections are stored apart from raw inference.
+- **Ask** uses the selected analysis and the coaching knowledge base. The language and appearance controls are available throughout Shot Atlas.
 
 ## Reading the results
 
-The [local replay workspaces](http://localhost:3000/redesign) open the same saved analyses in four views.
-**Shot Atlas** compares shuttle paths at the same scale, opens the video at a contact frame, and exports shot
-evidence as JSON or CSV. It can combine trajectory with local RTMPose observations around the contact.
-**Courtside** replays rally chapters, **Cutting Room** aligns evidence tracks on one timeline, and **Almanac**
-provides a match report and correction queue. [Shot Atlas evidence and model setup](docs/SHOT_TRAJECTORY_RULES.md#shot-atlas-evidence-with-pose)
+Shot labels are **unverified estimates** for six classes: smash, clear, drop, drive, net shot and lift. Contact and rally candidates are heuristic, and the sample evaluation has no ground-truth accuracy scores. [Shot Atlas evidence and model setup](docs/SHOT_TRAJECTORY_RULES.md#shot-atlas-evidence-with-pose)
 
-SmashLab is a research prototype. Shot labels are **trajectory estimates · unverified**. Contact and rally candidates are heuristic, and the sample evaluation has no ground-truth accuracy scores.
-
-- **Shuttle motion** uses image-space `px/s` from valid TrackNet detection steps. Confirmed contacts and candidate speeds appear separately in the summary.
-- **Player movement** uses floor-plane metres where court calibration is valid and image pixels otherwise. Player IDs track motion and body appearance. Court calibration includes a manual four-corner fallback.
+- **Shuttle motion** uses image-space `px/s` from valid TrackNet detection steps. Missing measurements are marked unavailable.
+- **Player movement** uses floor-plane metres where court calibration is valid and image pixels otherwise. Player IDs track motion and body appearance.
 - **3D speed** has stricter input requirements. Monocular fitting is experimental and reports physical trajectory availability per shot. Stereo triangulation requires two calibrated and synchronised views. The bundled single-camera samples show the observed 2D track, with physical trajectory unavailable and stereo marked **NOT RUN**. [Calculation details](docs/SHOT_DASHBOARD_CALCULATIONS.md) · [3D experiments](docs/EXPERIMENTAL_3D_SPEED.md)
 
 ## Architecture
@@ -70,7 +52,7 @@ Where things live:
 
 - `backend/app/`: pipeline, analytics, API and services. `backend/tests/` holds the Python tests.
 - `src/app/`: Next.js routes, including the server proxy `api/backend` and the chat route `api/ai/chat`.
-- `src/components/`: the studio UI. `match-dashboard.tsx` is the timeline and the drawer. `local-ai-lab.tsx` is the video analysis page.
+- `src/components/redesign/v-2026-12-03/`: Shot Atlas, including video import, the shot atlas, frame study and the Coach.
 - `src/lib/`: client helpers, the match document types, the AI Coach instructions, and the copy for all three languages.
 - `scripts/`: data and model download with checksums, the Azure token helper, and the end-to-end test.
 - `docs/`: the trajectory rule set, the reference review, the local test report and the Azure deployment plan.
@@ -123,14 +105,14 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open the studio at [http://localhost:3000](http://localhost:3000). **Backend ready** indicates that the API is responding and the video tools and models are available.
+Open Shot Atlas at [http://localhost:3000](http://localhost:3000). The **Videos** tab lists saved analyses and the samples available on the local backend.
 
 ### 3. Analyse a sample
 
-1. In **Video analysis**, select **A · Singles rally, clear broadcast view** and click **Run AI Analysis**. For an existing result, use **Open saved result (cached)** and then **Open result** in **Saved sessions**.
-2. In **Results**, find a contact in the **Shot speed monitor** and select its time. Examine the track in **Actual 2D** or switch to **Side view** for the class illustration.
-3. Expand **Details** and select a **Shot timeline** row to inspect its source frame, court context and review status. Use **Export shot trajectory dataset** to save the analysis records.
-4. Select **Ask the coach** to open the optional AI Coach with this analysis.
+1. In **Videos**, select a sample under **Run a video** and choose **Start analysis**, or open a saved analysis.
+2. In **Atlas**, select a shot card to open **Study** at that candidate's frame.
+3. Use **Shot evidence** to inspect the estimate and its supporting measurements. Save a label or contact decision when you have reviewed the frame.
+4. Return to **Atlas** for JSON and CSV exports, or open **Ask** for the optional Coach.
 
 ### 4. Stop or restart later
 

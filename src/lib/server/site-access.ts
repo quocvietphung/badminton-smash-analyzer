@@ -9,6 +9,15 @@ export function jsonError(status: number, code: string, message: string, headers
   return Response.json({ error: { code, message } }, { status, headers: { ...NO_STORE, ...headers } });
 }
 
+export function hasSiteOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const url = new URL(request.url);
+  const host = request.headers.get("host");
+  // Next.js can resolve a loopback request URL to localhost while the browser is on 127.0.0.1.
+  return origin === url.origin || (host !== null && origin === `${url.protocol}//${host}`);
+}
+
 /** Null when the request may continue; otherwise the response to return. Without a site password, login is off (local use). */
 export async function requireSiteSession(request: Request): Promise<Response | null> {
   let config;

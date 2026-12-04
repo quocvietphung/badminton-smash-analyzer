@@ -1,6 +1,6 @@
 import { createSessionValue, passwordMatches, SESSION_COOKIE, SESSION_TTL_S } from "@/lib/auth/site-session";
 import { ConfigurationError, readBackendConfig } from "@/lib/server/backend";
-import { jsonError } from "@/lib/server/site-access";
+import { hasSiteOrigin, jsonError } from "@/lib/server/site-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,8 +8,7 @@ export const dynamic = "force-dynamic";
 // Signs the studio in with the site password. The password is compared in constant time; a failed attempt waits
 // before it answers, which slows guessing. The cookie is HTTP-only, SameSite=Lax, and Secure on https.
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin) {
+  if (!hasSiteOrigin(request)) {
     return jsonError(403, "invalid_origin", "Invalid request origin.");
   }
   let config;

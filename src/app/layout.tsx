@@ -9,9 +9,9 @@ const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   applicationName: "SmashLab",
-  title: "SmashLab — Motion Science Studio",
+  title: "SmashLab · Shot Atlas",
   description:
-    "On-device badminton racket-technique and footwork analysis powered by Motion Capture.",
+    "Analyse badminton video locally, compare shuttle paths and review each shot at its source frame.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/smashlab-icon.svg", apple: "/smashlab-icon.svg" },
   appleWebApp: {
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef5f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#071012" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f1ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#10171d" },
   ],
   colorScheme: "dark light",
   viewportFit: "cover",

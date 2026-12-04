@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SmashLab Motion Science Studio",
+    name: "SmashLab · Shot Atlas",
     short_name: "SmashLab",
-    description: "On-device badminton racket-technique and footwork analysis powered by Motion Capture.",
+    description: "Local badminton video analysis and frame-by-frame shot review.",
     start_url: "/",
     display: "standalone",
-    background_color: "#071012",
-    theme_color: "#071012",
+    background_color: "#f3f1ec",
+    theme_color: "#f3f1ec",
     orientation: "any",
     icons: [
       {

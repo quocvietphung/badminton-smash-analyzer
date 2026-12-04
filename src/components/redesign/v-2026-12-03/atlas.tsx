@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { SiteGate } from "@/components/site-gate";
 import { useShotClassification } from "@/lib/match/shot-classification";
 import { createContext, useCallback, useContext, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -37,6 +38,11 @@ function noteText(lang: Lang, n: BootNote): string {
 }
 
 export default function Atlas() {
+  const lang = useAtlas((x) => x.lang);
+  return <SiteGate language={lang}><AtlasWorkspace /></SiteGate>;
+}
+
+function AtlasWorkspace() {
   const { step, lang, theme, boot, live, selected, bootNote, matchDoc, matchRev } = useAtlas(useShallow((x) => ({ step: x.step, lang: x.lang, theme: x.theme, boot: x.boot, live: x.live, selected: x.selected, bootNote: x.bootNote, matchDoc: x.matchDoc, matchRev: x.matchRev })));
   const t = (k: string) => tr(lang, k);
   const jobId = live?.jobId ?? null;
@@ -49,7 +55,10 @@ export default function Atlas() {
       if (signal?.aborted) return;
       const st = useAtlas.getState();
       if (r.kind === "live") st.openLive(r.source, r.match, r.note);
-      else st.setBoot(r.kind, r.kind === "empty" ? r.note : null);
+      else {
+        st.setBoot(r.kind, r.kind === "empty" ? r.note : null);
+        if (r.kind === "empty") st.setStep("videos");
+      }
     });
   }, []);
   useEffect(() => { const c = new AbortController(); start(c.signal); return () => c.abort(); }, [start]);
@@ -80,7 +89,16 @@ export default function Atlas() {
       const l = localStorage.getItem("atlas.lang"); if (l === "en" || l === "vi" || l === "de") useAtlas.getState().setLang(l);
       const th = localStorage.getItem("atlas.theme"); if (th === "light" || th === "dark" || th === "system") useAtlas.getState().setTheme(th);
     } catch { /* storage unavailable */ }
-    const fromHash = () => { const h = window.location.hash.slice(1); if (isStep(h) && h !== "study") useAtlas.getState().setStep(h); };
+    const fromHash = () => {
+      const step = window.location.hash.slice(1);
+      if (isStep(step) && step !== "study") {
+        useAtlas.getState().setStep(step);
+        return;
+      }
+      const previousView = new URLSearchParams(window.location.search).get("view");
+      if (previousView === "sessions") useAtlas.getState().setStep("videos");
+      if (previousView === "coach") useAtlas.getState().setStep("ask");
+    };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);

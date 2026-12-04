@@ -4,11 +4,13 @@ SmashLab analyses badminton clips on your computer. Its local backend tracks the
 
 ## Demo · Sample B
 
-**Wang Zhiyi vs Han Yue, China Open 2025.** The Playwright recording shows 10 candidate contacts in Shot Atlas, frame stepping, RTMPose evidence, JSON and CSV exports, the local Ollama Coach, and the 375 px layout.
+**Wang Zhiyi vs Han Yue, China Open 2025.** Watch a rally in Study with player tracking and the shuttle trail over the match footage. The demo pauses at 10.8 seconds, steps through a candidate contact frame by frame, and opens the RTMPose evidence.
 
-https://github.com/user-attachments/assets/7a7d2460-e8ee-4011-aec7-87a701820dd0
+https://github.com/user-attachments/assets/4ed56066-a93f-4beb-bad9-03d579086b21
 
-[Download the demo MP4](docs/media/smashlab-demo.mp4?raw=true). Select **B · Rally with fast shuttle exchanges** in **Videos** to replay the source footage on your computer. The public demo shows the derived tracks and measurements. Badminton Sphere is credited on the [Wikimedia Commons source page](https://commons.wikimedia.org/wiki/File:Wang_Zhiyi_triumph_in_all-Chinese_China_Open_finals_I_China_Open_2025.webm), which lists CC BY 3.0 and shows a pending license review.
+[Download the demo MP4](docs/media/smashlab-demo.mp4?raw=true). To try it locally, select **B · Rally with fast shuttle exchanges** in **Videos**.
+
+Footage by **Badminton Sphere**, from [*Wang Zhiyi triumph in all-Chinese China Open finals I China Open 2025*](https://commons.wikimedia.org/wiki/File:Wang_Zhiyi_triumph_in_all-Chinese_China_Open_finals_I_China_Open_2025.webm). Commons lists [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and the [archived YouTube description](https://web.archive.org/web/20251104094042/https://www.youtube.com/watch?v=CKErzNzPSvQ) shows the Creative Commons Attribution notice. SmashLab trimmed the clip, removed the source audio and added the tracking overlays.
 
 ## Shot Atlas
 

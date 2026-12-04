@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10_000),
     });
   } catch {
-    return jsonError(503, "backend_offline", "Local AI backend offline. Start Docker on the Mac.");
+    return jsonError(503, "backend_offline", "Local AI backend offline. Start the local backend on the Mac.");
   }
   if (!upstream.ok) {
     return jsonError(upstream.status, "upload_ticket_failed", "The backend did not issue an upload ticket.");

@@ -119,12 +119,13 @@ The model file is checked before use. Video decoding, ONNX inference and export 
 
 ### Build and evaluate
 
-The standard Compose build includes all four replay workspaces at `http://localhost:3002/redesign`. The optional
+The local studio includes all four replay workspaces at `http://localhost:3000/redesign`. The optional
 `--pose` flag downloads RTMPose-S if needed and verifies its checksum before it is used.
 
 ```bash
 scripts/download-test-data.sh --pose
-docker compose up -d --build
+npm run backend       # in one terminal
+npm run dev           # in another terminal
 ```
 
 For an independently labelled ShuttleSet clip, export **Download shot evidence (JSON)** from Shot Atlas. Choose

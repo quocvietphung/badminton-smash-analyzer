@@ -50,7 +50,7 @@ async function entraToken(): Promise<string> {
 }
 
 /**
- * The token file written by scripts/azure-token.mjs on the host (bind-mounted read-only into Docker). Read on every call,
+ * The token file written by scripts/azure-token.mjs on the host (read by the studio server on this Mac). Read on every call,
  * so a refreshed file is picked up. An expired or missing file fails closed: no token, no call.
  */
 async function tokenFromFile(): Promise<string> {

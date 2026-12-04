@@ -1,5 +1,5 @@
 // Video analysis snapshot: the only analysis data the AI Coach receives.
-// It is built from results.json of a completed local analysis (Docker backend, localhost).
+// It is built from results.json of a completed local analysis (local backend, localhost).
 // Nothing is added that the pipeline does not measure. Shuttle motion is image-space px/s near each contact
 // candidate, never a physical speed. No rally statistics and no technique scores.
 

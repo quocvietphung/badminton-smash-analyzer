@@ -1,16 +1,24 @@
 # SmashLab
 
-SmashLab analyses badminton clips on your computer. Its Docker backend tracks the shuttle and players, then produces an annotated replay, a shot timeline and frame-level evidence. The optional AI Coach uses derived analysis data to answer questions about the selected session.
+SmashLab analyses badminton clips on your computer. Its local backend tracks the shuttle and players, then produces an annotated replay, a shot timeline and frame-level evidence. The optional AI Coach uses derived analysis data to answer questions about the selected session.
 
-![SmashLab walkthrough showing an annotated replay, the Actual 2D trajectory, the Side view and the detailed shot timeline](docs/media/smashlab-demo.gif)
+[![Play the SmashLab demo. The preview shows the annotated Cutting Room replay and its frame-level event timeline.](docs/media/smashlab-demo-cover.png)](docs/media/smashlab-demo.mp4?raw=true)
 
-*Walkthrough of a saved Sample A analysis in the current studio.*
+[**Watch the full demo · MP4 · 2:26**](docs/media/smashlab-demo.mp4?raw=true). Recorded in Chrome with Playwright, using the native FastAPI backend and a local Ollama model.
 
-| Results dashboard | Timeline and shot evidence |
+| Time | Demo chapter |
 |---|---|
-| ![Annotated replay, player statistics and court positions](docs/media/smashlab-overview.png) | ![Court map, shot timeline and selected contact evidence](docs/media/smashlab-timeline.png) |
+| 0:00 | Select a sample and start a local MP4 upload and analysis |
+| 0:12 | Annotated and original replay, trajectory views and JSONL export |
+| 0:36 | Calibrated court map and motion metrics |
+| 0:45 | Shot Atlas study, manual label and JSON/CSV exports |
+| 1:04 | RTMPose measurements and classification scores |
+| 1:13 | Courtside rally replay, Cutting Room timeline and Almanac report |
+| 1:46 | AI Coach answers with Ollama and opens the data report |
+| 2:03 | Saved sessions, EN/VI/DE and appearance |
+| 2:16 | Mobile Studio and Shot Atlas at 375 px |
 
-Sample A footage in the walkthrough and stills is by Badminton Sphere, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wang_Zhiyi_triumph_in_all-Chinese_China_Open_finals_I_China_Open_2025.webm) ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) as listed there, with license review pending). The sample is trimmed and displayed with SmashLab's tracking annotations.
+The main footage is the trimmed 1932 badminton demonstration by Polygoon Hollands Nieuws, held by the Netherlands Institute for Sound and Vision. The [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Demonstratie_badminton.webm) identifies it as public domain. The sample library thumbnails for A and B use Badminton Sphere footage listed as [CC BY 3.0 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wang_Zhiyi_triumph_in_all-Chinese_China_Open_finals_I_China_Open_2025.webm). Sample C is listed as [CC BY-SA 4.0 on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Badmington_Competition_EuroGames_2_2023_in_Wankdork,_Bern.webm).
 
 ## Studio
 
@@ -21,7 +29,7 @@ Sample A footage in the walkthrough and stills is by Badminton Sphere, via [Wiki
 
 ## Reading the results
 
-The [local replay workspaces](http://localhost:3002/redesign) open the same saved Docker analyses in four views.
+The [local replay workspaces](http://localhost:3000/redesign) open the same saved analyses in four views.
 **Shot Atlas** compares shuttle paths at the same scale, opens the video at a contact frame, and exports shot
 evidence as JSON or CSV. It can combine trajectory with local RTMPose observations around the contact.
 **Courtside** replays rally chapters, **Cutting Room** aligns evidence tracks on one timeline, and **Almanac**
@@ -38,14 +46,14 @@ SmashLab is a research prototype. Shot labels are **trajectory estimates · unve
 ```mermaid
 flowchart LR
   B[Browser<br/>Next.js studio] -->|/api/backend proxy<br/>adds API token| S[Studio server<br/>Next.js 16 · Node 22]
-  S -->|HTTP| A[FastAPI backend<br/>Docker · smashlab-ai]
+  S -->|HTTP| A[FastAPI backend<br/>this Mac · scripts/run-backend.sh]
   A --> Q[(SQLite job store<br/>queue + worker)]
   A --> P[Pipeline<br/>TrackNetV3 + InpaintNet<br/>YOLOX-s · court calibration]
   P --> O[(outputs/&lt;job&gt;/<br/>raw/ · results · derived/)]
   A --> D[Derivation<br/>filtered 2D tracks · match analytics<br/>trajectory rules v2 · corrections]
   D --> O
   S -->|coach-dataset JSON<br/>+ question| C[AI Coach route]
-  C -->|optional| Z[(Azure OpenAI<br/>chat model)]
+  C -->|optional| Z[Ollama on this computer<br/>or Azure OpenAI]
 ```
 
 | Layer | Technology |
@@ -55,8 +63,8 @@ flowchart LR
 | Inference | ONNX Runtime (CPU), TrackNetV3 and InpaintNet (MIT), YOLOX-s (Apache-2.0) |
 | Vision | OpenCV, NumPy, MediaPipe Tasks Vision (offline pose modules) |
 | Video output | ffmpeg (bundled through `imageio-ffmpeg`), H.264 MP4 |
-| AI Coach | Azure OpenAI through the `@ai-sdk/azure` provider |
-| Deployment | Docker Compose project `smashlab-ai`, two services: `api` on port 8000, `web` on port 3002 |
+| AI Coach | Local Ollama or Azure OpenAI through `@ai-sdk/azure` |
+| Local runtime | FastAPI on loopback port 8000 (`npm run backend`) and Next.js on port 3000 (`npm run dev`) |
 
 Where things live:
 
@@ -69,11 +77,11 @@ Where things live:
 
 ## Run it on your computer
 
-These steps assume macOS or Linux with Docker Desktop. Expect about 3 GB of free memory for the backend container and a few GB of disk for the models and samples.
+These steps assume macOS or Linux. Expect about 3 GB of free memory for the backend and a few GB of disk for the models and samples.
 
 ### 1. Prepare the local files
 
-Install Docker with Compose v2, Python 3.12 and ffmpeg. The host Python and ffmpeg prepare the sample clips and ONNX exports. Install Node.js 22 and npm if you want to run the studio or its tests on the host.
+Install Python 3.12, ffmpeg (for example `brew install ffmpeg`), Node.js 22 or newer, and npm. The Python environment prepares the sample clips and ONNX exports, and the backend runs in it.
 
 ```bash
 git clone https://github.com/quocvietphung/badminton-smash-analyzer.git
@@ -93,14 +101,29 @@ scripts/download-test-data.sh --verify-only
 For an existing installation, `--verify-only` checks the assets on disk without downloading anything.
 Add `--pose` to prepare the optional RTMPose-S model for Shot Atlas.
 
-### 2. Start the Docker stack
+### 2. Start the backend and the studio
+
+Use two terminals in the repository folder. If you have not prepared the Python environment in the previous step, create it first.
 
 ```bash
-docker compose -p smashlab-ai up -d --build --wait
-curl -fsS http://localhost:8000/health
+python3.12 -m venv backend/.venv-dev
+backend/.venv-dev/bin/python -m pip install -r backend/requirements-dev.txt
 ```
 
-Open the studio at [http://localhost:3002](http://localhost:3002). The first build can take several minutes. For frontend development with hot reload, start only the API with `docker compose -p smashlab-ai up -d api`, then run `npm ci` and `npm run dev` to open the studio at [http://localhost:3000](http://localhost:3000).
+Terminal 1, the analysis backend (port 8000):
+
+```bash
+npm run backend
+```
+
+Terminal 2, the studio (port 3000):
+
+```bash
+npm ci
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open the studio at [http://localhost:3000](http://localhost:3000). **Backend ready** indicates that the API is responding and the video tools and models are available.
 
 ### 3. Analyse a sample
 
@@ -111,45 +134,22 @@ Open the studio at [http://localhost:3002](http://localhost:3002). The first bui
 
 ### 4. Stop or restart later
 
-```bash
-docker compose -p smashlab-ai stop
-docker compose -p smashlab-ai start
+Stop each terminal with Ctrl+C, then start them again with `npm run backend` and `npm run dev`. The job database and analysis outputs stay in `outputs/`, so earlier analyses remain.
+
+## AI Coach (optional)
+
+For a fully local Coach, start [Ollama](https://ollama.com/) bound to `127.0.0.1:11434`, prepare the model with the context size in the [Coach setup guide](docs/AI_COACH.md#model-name-and-context-window), and add these settings to `.env.local`.
+
+```env
+AI_ASSISTANT_ENABLED=true
+SMASHLAB_COACH_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen2.5-7b-8k
 ```
 
-These commands preserve the job database, models and analysis outputs.
+For Azure OpenAI, set `SMASHLAB_COACH_PROVIDER=azure`, `AZURE_RESOURCE_NAME`, `AZURE_OPENAI_DEPLOYMENT` and the optional `AZURE_OPENAI_MODEL_LABEL` in `.env.local`, then sign in with `az login`. Restart the studio after changing the settings. The Coach receives only the derived analysis metrics.
 
-## AI Coach (optional, Azure OpenAI)
-
-The Coach uses your Azure OpenAI deployment through your own Azure sign-in. No API key is stored in this repository.
-
-1. Create `.env.azure.local` in the project root (it is git-ignored):
-
-   ```env
-   AI_ASSISTANT_ENABLED=true
-   AZURE_RESOURCE_NAME=your-resource-name
-   AZURE_OPENAI_DEPLOYMENT=your-deployment-name
-   AZURE_OPENAI_MODEL_LABEL=GPT-4.1 mini
-   AZURE_OPENAI_CREDENTIAL=token-file
-   AZURE_OPENAI_TOKEN_FILE=/run/azure-auth/token.json
-   ```
-
-2. Sign in once on your computer: `az login`.
-3. Write the token file and keep it refreshed while you use the Coach:
-
-   ```bash
-   node scripts/azure-token.mjs            # refreshes every 5 minutes; Ctrl+C to stop
-   ```
-
-   The file is written to `.local/azure-auth/` (git-ignored) and mounted read-only into the `web` container. Expired tokens fail closed.
-4. Restart the `web` service if you changed `.env.azure.local`:
-
-   ```bash
-   docker compose -p smashlab-ai -f docker-compose.yml up -d web
-   ```
-
-For the development server on port 3000, set the resource, deployment and model-label variables in `.env.local` and use your `az` sign-in directly. The token-file settings and refresh helper are for Docker.
-
-Without this setup the Coach shows "unavailable" and the rest of the studio works normally.
+The analysis, replay and data report work independently of the chat model.
 
 ## Verify
 
@@ -165,8 +165,10 @@ python3.12 -m venv .venv-dev && .venv-dev/bin/python -m pip install -r requireme
 .venv-dev/bin/python -m pytest
 
 cd ..
-scripts/run-local-test.sh --no-build    # end-to-end test against the running Docker stack
+scripts/run-local-test.sh    # uses port 8002 and a temporary job store
 ```
+
+The end-to-end test leaves its log and validation exports under `outputs/test-runs/`. Set `SMASHLAB_E2E_PORT` if port 8002 is busy.
 
 ## Branches
 

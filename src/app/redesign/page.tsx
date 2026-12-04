@@ -35,7 +35,7 @@ export default function RedesignIndex() {
   return (
     <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 16px", fontFamily: "system-ui, sans-serif", color: "#1a1612", background: "#f5f0e6", minHeight: "100vh" }}>
       <p role="note" style={{ background: "#1a1612", color: "#f5f0e6", padding: "4px 12px", fontFamily: "ui-monospace, monospace", fontSize: 12 }}>
-        Real local analyses when the Docker backend answers; mock data only as the offline fallback · Phân tích cục bộ thật khi backend Docker phản hồi; dữ liệu mô phỏng chỉ khi ngoại tuyến · Echte lokale Analysen, wenn das Docker-Backend antwortet; Mock-Daten nur als Offline-Ersatz
+        Real local analyses when the local backend answers; mock data only as the offline fallback · Phân tích cục bộ thật khi backend cục bộ phản hồi; dữ liệu mô phỏng chỉ khi ngoại tuyến · Echte lokale Analysen, wenn das Backend antwortet; Mock-Daten nur als Offline-Ersatz
       </p>
       <h1 style={{ fontFamily: "Georgia, serif", fontSize: 40, margin: "24px 0 8px" }}>SmashLab design lab</h1>
       <p style={{ color: "#4a423a" }}>One self-contained redesign per day. Each opens the newest completed local analysis (or the one named by ?job=) and plays its annotated video.</p>

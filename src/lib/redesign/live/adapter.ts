@@ -1,4 +1,4 @@
-// Maps the evidence files of one completed local analysis (written by the Docker backend) to the redesign's view
+// Maps the evidence files of one completed local analysis (written by the local backend) to the redesign's view
 // model, so a design can show a real analysis instead of mock data. Read-only: the files are never changed.
 // A value the files do not contain stays null, and the UI shows it as Unavailable or Not evaluated. Nothing is
 // filled in, smoothed or reassigned. Pure functions: no fetch, no DOM, so they run under `node --test`.

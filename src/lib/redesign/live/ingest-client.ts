@@ -1,4 +1,4 @@
-// Browser side of a real ingest. Every request goes to the local Docker backend through the studio's same-origin
+// Browser side of a real ingest. Every request goes to the local backend through the studio's same-origin
 // proxy (/api/backend), which adds the API token on the server. An upload follows the studio exactly: the studio
 // server issues a single-use ticket (/api/upload-session) and the browser sends the file to the local backend's
 // own origin, as src/components/local-ai-lab.tsx does. The browser never sends a file path.

@@ -73,7 +73,7 @@ async function forward(request: Request, context: RouteContext): Promise<Respons
     }
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
   } catch {
-    return jsonError(503, "backend_offline", "Local AI backend offline. Start Docker on the Mac.");
+    return jsonError(503, "backend_offline", "Local AI backend offline. Start the local backend on the Mac.");
   }
 }
 

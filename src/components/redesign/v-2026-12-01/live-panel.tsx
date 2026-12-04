@@ -22,7 +22,7 @@ function started(epochSec: number | null, lang: Lang): string {
 }
 
 /**
- * Saved analyses from the local Docker backend, read through the studio's proxy. Opening a completed one puts its
+ * Saved analyses from the local backend, read through the studio's proxy. Opening a completed one puts its
  * evidence files and its video into every screen of the cutting room; the mock stays one click away.
  */
 export default function LivePanel() {

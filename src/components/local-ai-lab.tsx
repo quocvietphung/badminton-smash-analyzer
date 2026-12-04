@@ -146,15 +146,15 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 const COPY = {
   en: {
-    eyebrow: "Video analysis · local Docker backend",
+    eyebrow: "Video analysis · local backend",
     title: "Analyse a badminton video on this machine",
     intro:
-      "Upload an MP4 or MOV, or pick a test sample. The local Docker backend tracks the shuttle with TrackNetV3 and people with YOLOX, then writes an annotated MP4 and JSON exports. The video stays on this machine.",
+      "Upload an MP4 or MOV, or pick a test sample. The local backend tracks the shuttle with TrackNetV3 and people with YOLOX, then writes an annotated MP4 and JSON exports. The video stays on this machine.",
     backend: "Local backend",
     backendChecking: "Checking the backend…",
     backendReady: "Backend ready",
     backendDegraded: "Backend running with missing models or database",
-    backendOffline: "Backend not reachable. Start it with docker compose up -d --build.",
+    backendOffline: "Backend not reachable. Start it with npm run backend.",
     recheck: "Check again",
     models: "Models",
     ffmpeg: "ffmpeg",
@@ -261,15 +261,15 @@ const COPY = {
     },
   },
   vi: {
-    eyebrow: "Phân tích video · backend Docker trên máy",
+    eyebrow: "Phân tích video · backend cục bộ trên máy",
     title: "Phân tích video cầu lông trên máy này",
     intro:
-      "Tải lên MP4 hoặc MOV, hoặc chọn video mẫu. Backend Docker trên máy theo dõi cầu bằng TrackNetV3 và người chơi bằng YOLOX, rồi xuất video MP4 có chú thích và file JSON. Video chỉ ở trên máy này.",
+      "Tải lên MP4 hoặc MOV, hoặc chọn video mẫu. Backend cục bộ trên máy theo dõi cầu bằng TrackNetV3 và người chơi bằng YOLOX, rồi xuất video MP4 có chú thích và file JSON. Video chỉ ở trên máy này.",
     backend: "Backend cục bộ",
     backendChecking: "Đang kiểm tra backend…",
     backendReady: "Backend sẵn sàng",
     backendDegraded: "Backend đang chạy nhưng thiếu mô hình hoặc cơ sở dữ liệu",
-    backendOffline: "Không kết nối được backend. Hãy chạy docker compose up -d --build.",
+    backendOffline: "Không kết nối được backend. Hãy chạy npm run backend.",
     recheck: "Kiểm tra lại",
     models: "Mô hình",
     ffmpeg: "ffmpeg",
@@ -376,15 +376,15 @@ const COPY = {
     },
   },
   de: {
-    eyebrow: "Videoanalyse · lokales Docker-Backend",
+    eyebrow: "Videoanalyse · lokales Backend",
     title: "Badminton-Video auf diesem Rechner analysieren",
     intro:
-      "Lade eine MP4- oder MOV-Datei hoch oder wähle ein Testbeispiel. Das lokale Docker-Backend verfolgt den Federball mit TrackNetV3 und die Personen mit YOLOX und erstellt ein annotiertes MP4 und JSON-Exporte. Das Video bleibt auf diesem Rechner.",
+      "Lade eine MP4- oder MOV-Datei hoch oder wähle ein Testbeispiel. Das lokale Backend verfolgt den Federball mit TrackNetV3 und die Personen mit YOLOX und erstellt ein annotiertes MP4 und JSON-Exporte. Das Video bleibt auf diesem Rechner.",
     backend: "Lokales Backend",
     backendChecking: "Backend wird geprüft…",
     backendReady: "Backend bereit",
     backendDegraded: "Backend läuft, aber Modelle oder Datenbank fehlen",
-    backendOffline: "Backend nicht erreichbar. Starte es mit docker compose up -d --build.",
+    backendOffline: "Backend nicht erreichbar. Starte es mit npm run backend.",
     recheck: "Erneut prüfen",
     models: "Modelle",
     ffmpeg: "ffmpeg",
@@ -881,8 +881,10 @@ export default function LocalAiLab({
             </button>
           </header>
           <p className={styles.muted}>
-            {job.source.name} · {copy.stage}: {stageText(copy, job.stage)} · {copy.attempts} {job.attempts} · {copy.elapsed}{" "}
-            {formatSeconds(elapsedSeconds)}
+            {job.source.name} · {copy.stage}: {stageText(copy, job.stage)}
+            {!resultIsCached && (
+              <> · {copy.attempts} {job.attempts} · {copy.elapsed} {formatSeconds(elapsedSeconds)}</>
+            )}
           </p>
           {resultIsCached ? (
             <p className={styles.muted} role="status">

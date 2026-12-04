@@ -10,7 +10,7 @@ export const OLLAMA_DEFAULT_BASE_URL = "http://127.0.0.1:11434";
 // context and would cut the coach prompt (about 4,600 tokens) without a warning.
 export const OLLAMA_DEFAULT_MODEL = "qwen2.5-7b-8k";
 
-/** Addresses of this computer. host.docker.internal is Docker Desktop's name for the Mac that runs the containers. */
+/** Addresses of this computer. host.docker.internal is the local backend's name for the Mac that runs the containers. */
 const THIS_COMPUTER = new Set(["127.0.0.1", "localhost", "[::1]", "host.docker.internal"]);
 const ANSWER_ID = "coach-answer";
 

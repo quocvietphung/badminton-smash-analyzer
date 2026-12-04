@@ -26,7 +26,7 @@ export function sendVideo(
       if (event.lengthComputable && event.total > 0) onProgress(event.loaded / event.total);
     };
     xhr.onerror = () => {
-      reject(new LocalAiApiError(0, UPLOAD_OFFLINE_CODE, "Local AI backend offline. Start Docker on the Mac."));
+      reject(new LocalAiApiError(0, UPLOAD_OFFLINE_CODE, "Local AI backend offline. Start the local backend on the Mac."));
     };
     xhr.onload = () => {
       let body: unknown = null;

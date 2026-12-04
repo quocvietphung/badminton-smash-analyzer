@@ -28,7 +28,7 @@ const clock = (sec: number | null) => (sec == null ? "—" : `${Math.floor(sec /
 
 /**
  * Ingest for real: the backend's samples with their licence and attribution, a local upload that goes only to the
- * local Docker backend, and the job's real progress. The poll loop lives in the shell (run-watcher.tsx), so the run
+ * local backend, and the job's real progress. The poll loop lives in the shell (run-watcher.tsx), so the run
  * continues while the user looks at other screens.
  */
 export default function IngestScreen() {
